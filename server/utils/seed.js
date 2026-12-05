@@ -1,3 +1,5 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import connectDB from '../config/db.js';
 import User from '../models/User.js';
@@ -13,7 +15,15 @@ import Review from '../models/Review.js';
 import Inventory from '../models/Inventory.js';
 import { slugify } from './slugify.js';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
+
+console.log(process.env.NODE_ENV)
+
+
+
 
 const categoriesData = [
   {

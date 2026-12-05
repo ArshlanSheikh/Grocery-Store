@@ -32,7 +32,7 @@ const connectDB = async () => {
       await mongoose.connection.asPromise();
       return;
     }
-    console.log("successfully load MONGO_URI", process.env.MONGO_URI)
+    console.log("successfully load MONGO_URI")
 
     const mongoURI = process.env.MONGO_URI;
 

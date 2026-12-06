@@ -1,16 +1,7 @@
 import multer from 'multer';
 import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
-import { cloudinary, isCloudinaryConfigured } from '../config/cloudinary.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const uploadsDir = path.join(__dirname, '..', 'uploads');
-
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
+import { cloudinary, configureCloudinary } from '../config/cloudinary.js';
+import { AppError } from '../utils/appError.js';
 
 const storage = multer.memoryStorage();
 
@@ -21,7 +12,7 @@ const fileFilter = (req, file, cb) => {
   if (ext && mime) {
     cb(null, true);
   } else {
-    cb(new Error('Only JPG, PNG, WEBP, or AVIF image files are allowed'), false);
+    cb(new AppError('Only JPG, PNG, WEBP, or AVIF image files are allowed', 400), false);
   }
 };
 
@@ -32,20 +23,31 @@ export const upload = multer({
 });
 
 export const uploadFileToStorage = async (file, folder = 'low-price-store') => {
-  if (isCloudinaryConfigured()) {
-    const b64 = Buffer.from(file.buffer).toString('base64');
-    const dataURI = `data:${file.mimetype};base64,${b64}`;
-    const result = await cloudinary.uploader.upload(dataURI, {
-      folder,
-      resource_type: 'image',
-    });
-    return result.secure_url;
+  if (!file?.buffer) {
+    throw new AppError('No image file provided for upload', 400);
   }
 
-  const safeName = `${Date.now()}-${Math.round(Math.random() * 1e6)}${path.extname(
-    file.originalname || '.png'
-  )}`;
-  const destPath = path.join(uploadsDir, safeName);
-  await fs.promises.writeFile(destPath, file.buffer);
-  return `/uploads/${safeName}`;
+  if (!configureCloudinary()) {
+    throw new AppError(
+      'Cloudinary credentials are missing. Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET.',
+      500
+    );
+  }
+
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        resource_type: 'image',
+      },
+      (error, result) => {
+        if (error) {
+          return reject(new AppError(`Cloudinary upload failed: ${error.message}`, 502));
+        }
+        return resolve(result.secure_url);
+      }
+    );
+
+    stream.end(file.buffer);
+  });
 };

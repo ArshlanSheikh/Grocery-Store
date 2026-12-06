@@ -1,11 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import dotenv from "dotenv";
 import connectDB from './config/db.js';
 
 import authRoutes from './routes/authRoutes.js';
@@ -25,12 +23,10 @@ import settingsRoutes from './routes/settingsRoutes.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 
 
-dotenv.config()
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-
 const app = express();
+
+// Trust the first proxy hop (Vercel / API Gateway / Nginx) so req.ip and rate limiting work in serverless and reverse-proxied deployments
+app.set('trust proxy', 1);
 
 app.use(
   helmet({
@@ -97,27 +93,21 @@ app.use((req, res, next) => {
   next();
 });
 
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 500,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many requests. Please try again shortly.' },
-});
+const createLimiter = (max, message) =>
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message },
+  });
 
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 40,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many authentication attempts. Try again later.' },
-});
+const apiLimiter = createLimiter(500, 'Too many requests. Please try again shortly.');
+const authLimiter = createLimiter(40, 'Too many authentication attempts. Try again later.');
 
 app.use('/api', apiLimiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
-
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Low Price Store API is running', timestamp: new Date().toISOString() });

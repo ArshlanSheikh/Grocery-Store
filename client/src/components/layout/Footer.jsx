@@ -7,7 +7,7 @@ const Footer = () => {
   const whatsappUrl = `https://wa.me/${(settings.whatsappNumber || '919876543210').replace(/[^0-9]/g, '')}?text=Hi%20Low%20Price%20Store!%20I%20would%20like%20assistance%20with%20my%20grocery%20order.`;
 
   return (
-    <footer className="bg-primary-dark text-white mt-16 pb-20 lg:pb-0">
+    <footer className="bg-primary-dark text-white mt-10 sm:mt-16 mobile-bottom-clearance no-print">
       {/* Trust Strip */}
       <div className="border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 sm:grid-cols-3 gap-6">

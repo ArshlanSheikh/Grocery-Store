@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
-import { X, Plus, Minus, ShoppingCart, Star, ArrowRight } from 'lucide-react';
+import { Plus, Minus, ShoppingCart, Star, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { addToCart, openCartDrawer } from '../../store/cartSlice';
 import { formatPrice, resolveImageUrl } from '../../utils/formatters';
+import ResponsiveModal from './ResponsiveModal';
 
 const QuickViewModal = ({ product, onClose }) => {
   const dispatch = useDispatch();
@@ -20,6 +21,22 @@ const QuickViewModal = ({ product, onClose }) => {
 
   const [selectedPack, setSelectedPack] = useState(packOptions[0]);
   const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    if (product) {
+      const nextPacks = product.packOptions?.length
+        ? product.packOptions
+        : [
+            {
+              label: product.unitLabel,
+              regularPrice: product.regularPrice,
+              discountedPrice: product.discountedPrice,
+            },
+          ];
+      setSelectedPack(nextPacks[0]);
+      setQuantity(1);
+    }
+  }, [product]);
 
   if (!product) return null;
 
@@ -43,48 +60,37 @@ const QuickViewModal = ({ product, onClose }) => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
+    <ResponsiveModal
+      open={Boolean(product)}
+      onClose={onClose}
+      title={product.name}
+      subtitle={product.brand}
+      maxWidthClass="sm:max-w-2xl"
     >
-      <div
-        className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 shadow flex items-center justify-center text-gray-500 hover:text-ink"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="bg-surface p-6 flex items-center justify-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="bg-surface p-4 rounded-2xl flex items-center justify-center">
           <img
             src={resolveImageUrl(product.images?.[0])}
             alt={product.name}
-            className="w-full max-h-64 object-cover rounded-2xl"
+            className="w-full aspect-[4/3] max-h-60 object-cover rounded-xl"
           />
         </div>
 
-        <div className="p-6 flex flex-col">
-          <div className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">
-            {product.brand}
-          </div>
-          <h3 className="text-xl font-extrabold text-ink mb-2">{product.name}</h3>
-          <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
+        <div className="flex flex-col min-w-0">
+          <div className="flex items-center gap-2 flex-wrap text-xs text-gray-500 mb-2">
             <span className="inline-flex items-center gap-1 text-amber-500 font-bold">
               <Star className="w-3.5 h-3.5 fill-amber-400" />
-              {product.ratingsAverage?.toFixed(1)}
+              {product.ratingsAverage?.toFixed(1) || '4.5'}
             </span>
             <span>({product.ratingsCount} ratings)</span>
             <span>• SKU: {product.sku}</span>
           </div>
 
-          <div className="flex items-baseline gap-2.5 mb-3">
+          <div className="flex items-baseline gap-2.5 mb-3 flex-wrap">
             <span className="text-2xl font-extrabold text-primary-dark">
-              {formatPrice(selectedPack.discountedPrice)}
+              {formatPrice(selectedPack?.discountedPrice)}
             </span>
-            {selectedPack.regularPrice > selectedPack.discountedPrice && (
+            {selectedPack?.regularPrice > selectedPack?.discountedPrice && (
               <span className="text-sm text-gray-400 line-through">
                 {formatPrice(selectedPack.regularPrice)}
               </span>
@@ -101,8 +107,8 @@ const QuickViewModal = ({ product, onClose }) => {
                   key={pack.label}
                   type="button"
                   onClick={() => setSelectedPack(pack)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                    selectedPack.label === pack.label
+                  className={`px-3 py-2 min-h-[38px] rounded-xl text-xs font-semibold border transition ${
+                    selectedPack?.label === pack.label
                       ? 'bg-primary-dark text-white border-primary-dark'
                       : 'bg-white text-ink border-gray-200 hover:border-primary'
                   }`}
@@ -113,22 +119,24 @@ const QuickViewModal = ({ product, onClose }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 mt-auto pt-2">
-            <div className="flex items-center border border-gray-200 rounded-xl">
+          <div className="flex items-center gap-2.5 mt-auto pt-2">
+            <div className="flex items-center border border-gray-200 rounded-xl bg-surface">
               <button
                 type="button"
+                aria-label="Decrease quantity"
                 onClick={() => setQuantity((q) => Math.max(step, Number((q - step).toFixed(2))))}
-                className="p-2.5 text-gray-600 hover:text-primary"
+                className="w-10 h-11 flex items-center justify-center text-gray-600 hover:text-primary"
               >
                 <Minus className="w-4 h-4" />
               </button>
-              <span className="px-3 text-sm font-bold">{quantity}</span>
+              <span className="px-2.5 text-sm font-bold tabular-nums">{quantity}</span>
               <button
                 type="button"
+                aria-label="Increase quantity"
                 onClick={() =>
                   setQuantity((q) => Math.min(product.stock, Number((q + step).toFixed(2))))
                 }
-                className="p-2.5 text-gray-600 hover:text-primary"
+                className="w-10 h-11 flex items-center justify-center text-gray-600 hover:text-primary"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -138,7 +146,7 @@ const QuickViewModal = ({ product, onClose }) => {
               type="button"
               disabled={product.stock <= 0}
               onClick={handleAddToCart}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-dark disabled:bg-gray-200 transition flex items-center justify-center gap-2"
+              className="btn-primary flex-1"
             >
               <ShoppingCart className="w-4 h-4" />
               {product.stock <= 0 ? 'Out of Stock' : 'Add to Cart'}
@@ -148,13 +156,13 @@ const QuickViewModal = ({ product, onClose }) => {
           <Link
             to={`/product/${product.slug}`}
             onClick={onClose}
-            className="mt-3 text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1"
+            className="mt-3 text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 min-h-[36px]"
           >
             View full product details <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
-    </div>
+    </ResponsiveModal>
   );
 };
 

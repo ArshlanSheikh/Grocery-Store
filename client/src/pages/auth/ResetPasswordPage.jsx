@@ -34,43 +34,41 @@ const ResetPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-gray-100 shadow-elevated p-8">
-        <h1 className="text-2xl font-extrabold text-ink mb-1">Reset Password</h1>
+    <div className="min-h-[70vh] flex items-center justify-center px-3 xs:px-4 py-6 sm:py-10">
+      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-elevated p-5 sm:p-8">
+        <h1 className="text-xl sm:text-2xl font-extrabold text-ink mb-1">Reset Password</h1>
         <p className="text-xs sm:text-sm text-gray-500 mb-6">
           Choose a strong new password for your Low Price Store account.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="relative">
-            <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="password"
+              autoComplete="new-password"
               required
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="New password"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+              className="input-field pl-10"
             />
           </div>
           <div className="relative">
-            <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="password"
+              autoComplete="new-password"
               required
               minLength={6}
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               placeholder="Confirm new password"
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+              className="input-field pl-10"
             />
           </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-dark transition"
-          >
+          <button type="submit" disabled={loading} className="btn-primary w-full">
             {loading ? 'Updating...' : 'Update Password'}
           </button>
         </form>

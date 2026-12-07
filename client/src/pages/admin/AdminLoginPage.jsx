@@ -37,13 +37,13 @@ const AdminLoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-surface flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-gray-100 shadow-elevated p-7 sm:p-9">
+    <div className="min-h-screen bg-surface flex items-center justify-center px-3 xs:px-4 py-6 sm:py-10">
+      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-elevated p-5 sm:p-8">
         <div className="text-center mb-6">
           <div className="w-12 h-12 rounded-2xl bg-primary-dark text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
             <ShieldCheck className="w-6 h-6" />
           </div>
-          <h1 className="text-2xl font-extrabold text-ink">Admin Portal Login</h1>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-ink">Admin Portal Login</h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
             Isolated store administrator session for Low Price Store
           </p>
@@ -51,31 +51,40 @@ const AdminLoginPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">Admin Email</label>
+            <label htmlFor="admin-email" className="text-xs font-bold text-gray-600 block mb-1">
+              Admin Email
+            </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="admin-email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@lowpricestore.in"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field pl-10"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">Password</label>
+            <label htmlFor="admin-password" className="text-xs font-bold text-gray-600 block mb-1">
+              Password
+            </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="admin-password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field pl-10"
               />
             </div>
           </div>
@@ -83,7 +92,7 @@ const AdminLoginPage = () => {
           <button
             type="submit"
             disabled={actionLoading}
-            className="w-full py-3 rounded-xl bg-primary-dark hover:bg-primary text-white font-bold text-sm transition flex items-center justify-center gap-2"
+            className="btn-primary w-full bg-primary-dark hover:bg-primary"
           >
             <ShieldCheck className="w-4 h-4" />
             {actionLoading ? 'Verifying...' : 'Sign In to Admin Dashboard'}

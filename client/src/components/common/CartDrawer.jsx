@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Truck } from 'lucide-react';
@@ -13,6 +14,20 @@ const CartDrawer = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { items, totals, isDrawerOpen } = useSelector((s) => s.cart);
+
+  useEffect(() => {
+    if (!isDrawerOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') dispatch(closeCartDrawer());
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isDrawerOpen, dispatch]);
 
   if (!isDrawerOpen) return null;
 
@@ -31,38 +46,45 @@ const CartDrawer = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your grocery basket"
+    >
       <div
-        className="fixed inset-0 bg-black/45 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
         onClick={() => dispatch(closeCartDrawer())}
       />
-      <aside className="relative z-10 w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
-        {/* Top Green Header matching UI Ref 2 */}
-        <div className="bg-primary-dark text-white px-5 py-4 flex items-center justify-between">
-          <div>
-            <h3 className="text-lg font-extrabold flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5" />
-              Your Basket ({items.length})
+      <aside className="relative z-10 w-full sm:max-w-md bg-white h-[90dvh] sm:h-full rounded-t-3xl sm:rounded-none flex flex-col shadow-2xl overflow-hidden">
+        {/* Top Green Header */}
+        <div className="bg-primary-dark text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
+            <h3 className="text-base sm:text-lg font-extrabold flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 shrink-0" />
+              <span className="truncate">Your Basket ({items.length})</span>
             </h3>
-            <p className="text-xs text-green-100 mt-0.5">
+            <p className="text-xs text-green-100 mt-0.5 truncate">
               {remainingForFree === 0
                 ? 'You unlocked FREE delivery on this order!'
                 : `Add ${formatPrice(remainingForFree)} more for FREE delivery`}
             </p>
           </div>
           <button
+            type="button"
             onClick={() => dispatch(closeCartDrawer())}
-            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition"
+            aria-label="Close basket"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Free Delivery Progress */}
-        <div className="px-5 py-2.5 bg-primary-light border-b border-green-100">
+        <div className="px-4 sm:px-5 py-2.5 bg-primary-light border-b border-green-100 shrink-0">
           <div className="flex items-center justify-between text-xs font-semibold text-primary-dark mb-1.5">
             <span className="inline-flex items-center gap-1.5">
-              <Truck className="w-3.5 h-3.5" /> Delivery Progress
+              <Truck className="w-3.5 h-3.5 shrink-0" /> Delivery Progress
             </span>
             <span>{progressPct}%</span>
           </div>
@@ -75,9 +97,9 @@ const CartDrawer = () => {
         </div>
 
         {/* Cart Items */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-3.5">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-12">
+            <div className="h-full flex flex-col items-center justify-center text-center py-10 px-4">
               <div className="w-16 h-16 rounded-2xl bg-primary-light text-primary flex items-center justify-center mb-4">
                 <ShoppingBag className="w-8 h-8" />
               </div>
@@ -88,7 +110,7 @@ const CartDrawer = () => {
               <Link
                 to="/shop"
                 onClick={() => dispatch(closeCartDrawer())}
-                className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary-dark transition"
+                className="btn-primary px-6"
               >
                 Browse Products
               </Link>
@@ -99,7 +121,7 @@ const CartDrawer = () => {
               return (
                 <div
                   key={item._id}
-                  className="flex gap-3.5 pb-4 border-b border-gray-100 items-center"
+                  className="flex gap-3 pb-3.5 border-b border-gray-100 items-center"
                 >
                   <img
                     src={resolveImageUrl(product.images?.[0])}
@@ -114,29 +136,36 @@ const CartDrawer = () => {
                     >
                       {product.name}
                     </Link>
-                    <p className="text-xs text-gray-500 mb-2">
-                      Unit: {item.selectedUnitLabel || product.unitLabel}
+                    <p className="text-xs text-gray-500 mb-2 truncate">
+                      {item.selectedUnitLabel || product.unitLabel}
                     </p>
                     <div className="flex items-center gap-2">
                       <div className="inline-flex items-center border border-gray-200 rounded-xl bg-surface">
                         <button
+                          type="button"
                           onClick={() => handleQty(item, -1)}
-                          className="p-1.5 text-gray-600 hover:text-primary"
+                          aria-label={`Decrease ${product.name}`}
+                          className="w-9 h-9 flex items-center justify-center text-gray-600 hover:text-primary"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="px-2.5 text-xs font-bold">{item.quantity}</span>
+                        <span className="px-2 text-xs font-extrabold tabular-nums">
+                          {item.quantity}
+                        </span>
                         <button
+                          type="button"
                           onClick={() => handleQty(item, 1)}
-                          className="p-1.5 text-gray-600 hover:text-primary"
+                          aria-label={`Increase ${product.name}`}
+                          className="w-9 h-9 flex items-center justify-center text-gray-600 hover:text-primary"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                       </div>
                       <button
+                        type="button"
                         onClick={() => dispatch(removeCartItem(item._id))}
-                        className="p-1.5 text-gray-400 hover:text-red-500 transition"
-                        title="Remove"
+                        className="w-9 h-9 rounded-xl flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 transition"
+                        aria-label={`Remove ${product.name}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -160,7 +189,7 @@ const CartDrawer = () => {
 
         {/* Footer Totals */}
         {items.length > 0 && (
-          <div className="border-t border-gray-100 p-5 bg-surface space-y-3">
+          <div className="border-t border-gray-100 px-4 sm:px-5 pt-4 safe-pb-lg bg-surface space-y-3 shrink-0">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
@@ -186,16 +215,17 @@ const CartDrawer = () => {
               <Link
                 to="/cart"
                 onClick={() => dispatch(closeCartDrawer())}
-                className="py-3 px-4 rounded-xl border border-gray-200 bg-white text-center text-sm font-bold text-ink hover:border-primary transition"
+                className="btn-secondary"
               >
                 View Cart
               </Link>
               <button
+                type="button"
                 onClick={() => {
                   dispatch(closeCartDrawer());
                   navigate('/checkout');
                 }}
-                className="py-3 px-4 rounded-xl bg-primary-dark text-white text-sm font-bold hover:bg-primary transition flex items-center justify-center gap-1.5"
+                className="btn-primary bg-primary-dark hover:bg-primary"
               >
                 Checkout <ArrowRight className="w-4 h-4" />
               </button>

@@ -179,9 +179,9 @@ const AdminOrdersPage = () => {
 
       {/* Order Detail / Printable Invoice Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-8 shadow-2xl space-y-5 safe-pb-lg">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100">
               <div>
                 <h3 className="text-lg font-extrabold text-primary-dark">
                   Low Price Store — Tax Invoice

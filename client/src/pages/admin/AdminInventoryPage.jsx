@@ -185,8 +185,8 @@ const AdminInventoryPage = () => {
       )}
 
       {adjustTarget && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl safe-pb-lg">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
               <h3 className="font-extrabold text-base text-ink">Adjust Stock</h3>
               <button onClick={() => setAdjustTarget(null)} className="p-1.5 rounded-lg bg-surface">

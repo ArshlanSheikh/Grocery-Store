@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { User, Mail, Phone, Lock, UserPlus } from 'lucide-react';
+import { User, Mail, Phone, Lock, UserPlus, Eye, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { registerUser } from '../../store/authSlice';
 import { syncCartOnLogin } from '../../store/cartSlice';
@@ -12,6 +12,7 @@ const RegisterPage = () => {
   const { user, actionLoading } = useSelector((s) => s.auth);
 
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     document.title = 'Create Account | Low Price Store';
@@ -31,10 +32,10 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-3xl border border-gray-100 shadow-elevated p-7 sm:p-9">
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-extrabold text-ink">Create Account</h1>
+    <div className="min-h-[70vh] flex items-center justify-center px-3 xs:px-4 py-6 sm:py-10">
+      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-elevated p-5 sm:p-8">
+        <div className="text-center mb-5 sm:mb-6">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-ink">Create Account</h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
             Join Low Price Store for faster checkout &amp; order tracking
           </p>
@@ -42,77 +43,99 @@ const RegisterPage = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">Full Name</label>
+            <label htmlFor="reg-name" className="text-xs font-bold text-gray-600 block mb-1">
+              Full Name
+            </label>
             <div className="relative">
-              <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="reg-name"
                 type="text"
+                autoComplete="name"
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Rahul Sharma"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field pl-10"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">Email Address</label>
+            <label htmlFor="reg-email" className="text-xs font-bold text-gray-600 block mb-1">
+              Email Address
+            </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="reg-email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="you@example.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field pl-10"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">Mobile Number</label>
+            <label htmlFor="reg-phone" className="text-xs font-bold text-gray-600 block mb-1">
+              Mobile Number
+            </label>
             <div className="relative">
-              <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Phone className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="reg-phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 required
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 placeholder="9876543210"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field pl-10"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">Password</label>
+            <label htmlFor="reg-password" className="text-xs font-bold text-gray-600 block mb-1">
+              Password
+            </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
-                type="password"
+                id="reg-password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
                 required
                 minLength={6}
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 placeholder="Minimum 6 characters"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field pl-10 pr-11"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-gray-400 hover:text-ink"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={actionLoading}
-            className="w-full py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm transition flex items-center justify-center gap-2"
-          >
+          <button type="submit" disabled={actionLoading} className="btn-primary w-full">
             <UserPlus className="w-4 h-4" />
             {actionLoading ? 'Creating Account...' : 'Sign Up'}
           </button>
         </form>
 
-        <p className="text-center text-xs text-gray-500 mt-6">
+        <p className="text-center text-xs text-gray-500 mt-5">
           Already have an account?{' '}
           <Link to="/login" className="font-bold text-primary hover:underline">
             Sign In

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { MapPin, X, CheckCircle2, AlertCircle } from 'lucide-react';
+import { MapPin, CheckCircle2, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
 import { setDeliveryLocation } from '../../store/storeSlice';
+import ResponsiveModal from './ResponsiveModal';
 
 const QUICK_AREAS = [
   { city: 'Indiranagar, Bengaluru', pincode: '560038' },
@@ -21,13 +22,13 @@ const LocationModal = ({ open, onClose }) => {
   const [checking, setChecking] = useState(false);
   const [status, setStatus] = useState(null);
 
-  if (!open) return null;
-
   const verifyPin = async (pinToVerify, cityLabel) => {
     setChecking(true);
     setStatus(null);
     try {
-      const { data } = await api.get(`/delivery/serviceability?pincode=${encodeURIComponent(pinToVerify)}`);
+      const { data } = await api.get(
+        `/delivery/serviceability?pincode=${encodeURIComponent(pinToVerify)}`
+      );
       const res = data.data;
       setStatus({ ok: res.isServiceable, message: data.message });
       if (res.isServiceable) {
@@ -39,7 +40,7 @@ const LocationModal = ({ open, onClose }) => {
           })
         );
         toast.success(`Delivery location set to ${pinToVerify}`);
-        setTimeout(onClose, 500);
+        setTimeout(onClose, 450);
       }
     } catch (err) {
       toast.error(err.message);
@@ -49,63 +50,54 @@ const LocationModal = ({ open, onClose }) => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
+    <ResponsiveModal
+      open={open}
+      onClose={onClose}
+      title="Select Delivery Location"
+      subtitle="Check grocery availability & express delivery slots"
+      maxWidthClass="sm:max-w-md"
     >
-      <div
-        className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:text-ink"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-11 h-11 rounded-2xl bg-primary-light text-primary flex items-center justify-center">
-            <MapPin className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-lg font-extrabold text-ink">Select Delivery Location</h3>
-            <p className="text-xs text-gray-500">Check grocery availability & express slots</p>
-          </div>
-        </div>
-
+      <div className="space-y-4">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             verifyPin(pincode, city);
           }}
-          className="space-y-3 mb-5"
+          className="space-y-3"
         >
           <div>
-            <label className="text-xs font-semibold text-gray-600 block mb-1">Area / City</label>
+            <label htmlFor="loc-city" className="text-xs font-semibold text-gray-600 block mb-1">
+              Area / City
+            </label>
             <input
+              id="loc-city"
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="e.g. Indiranagar, Bengaluru"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+              className="input-field"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-gray-600 block mb-1">PIN Code</label>
-            <div className="flex gap-2">
+            <label htmlFor="loc-pin" className="text-xs font-semibold text-gray-600 block mb-1">
+              PIN Code
+            </label>
+            <div className="flex flex-col xs:flex-row gap-2">
               <input
+                id="loc-pin"
                 type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
                 required
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
                 placeholder="e.g. 560038"
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-primary"
+                className="input-field flex-1"
               />
               <button
                 type="submit"
                 disabled={checking}
-                className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary-dark transition disabled:opacity-60"
+                className="btn-primary shrink-0 xs:px-5"
               >
                 {checking ? 'Checking...' : 'Apply'}
               </button>
@@ -115,18 +107,22 @@ const LocationModal = ({ open, onClose }) => {
 
         {status && (
           <div
-            className={`mb-4 p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+            className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
               status.ok ? 'bg-primary-light text-primary-dark' : 'bg-red-50 text-red-600'
             }`}
           >
-            {status.ok ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <AlertCircle className="w-4 h-4 shrink-0" />}
+            {status.ok ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            ) : (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            )}
             <span>{status.message}</span>
           </div>
         )}
 
         <div>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-            Popular Serviceable Areas
+          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-primary" /> Popular Serviceable Areas
           </p>
           <div className="flex flex-wrap gap-2">
             {QUICK_AREAS.map((area) => (
@@ -138,7 +134,7 @@ const LocationModal = ({ open, onClose }) => {
                   setPincode(area.pincode);
                   verifyPin(area.pincode, area.city);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-surface hover:bg-primary-light text-xs font-semibold text-ink border border-gray-200 hover:border-primary/40 transition"
+                className="px-3 py-2 min-h-[40px] rounded-xl bg-surface hover:bg-primary-light text-xs font-semibold text-ink border border-gray-200 hover:border-primary/40 transition text-left"
               >
                 {area.city} ({area.pincode})
               </button>
@@ -146,7 +142,7 @@ const LocationModal = ({ open, onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ResponsiveModal>
   );
 };
 

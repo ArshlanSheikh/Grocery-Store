@@ -60,7 +60,7 @@ const AdminCouponsPage = () => {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-extrabold text-ink">Coupon Management</h2>
           <p className="text-xs text-gray-500">Create percentage &amp; flat discount promo codes</p>
@@ -128,8 +128,8 @@ const AdminCouponsPage = () => {
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl safe-pb-lg">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
               <h3 className="text-lg font-extrabold text-ink">Create Discount Coupon</h3>
               <button onClick={() => setModalOpen(false)} className="p-1.5 rounded-lg bg-surface">

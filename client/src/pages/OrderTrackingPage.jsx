@@ -54,10 +54,10 @@ const OrderTrackingPage = () => {
     : -1;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 space-y-8">
-      <div className="bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-card text-center">
-        <h1 className="text-2xl font-extrabold text-ink mb-2">Track Your Grocery Order</h1>
-        <p className="text-xs sm:text-sm text-gray-500 mb-6">
+    <div className="max-w-4xl mx-auto px-3 xs:px-4 py-6 sm:py-10 space-y-6 sm:space-y-8">
+      <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 p-5 sm:p-8 shadow-card text-center">
+        <h1 className="section-heading mb-2">Track Your Grocery Order</h1>
+        <p className="text-xs sm:text-sm text-gray-500 mb-5">
           Enter your Low Price Store order number (e.g. LPS-202601) to view live progress.
         </p>
 
@@ -66,39 +66,37 @@ const OrderTrackingPage = () => {
             e.preventDefault();
             fetchOrder(orderInput);
           }}
-          className="flex max-w-md mx-auto gap-2"
+          className="flex flex-col xs:flex-row max-w-md mx-auto gap-2.5"
         >
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={orderInput}
               onChange={(e) => setOrderInput(e.target.value)}
-              placeholder="Enter Order ID (e.g. LPS-202601)"
-              className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 text-sm uppercase font-semibold focus:outline-none focus:border-primary"
+              placeholder="Order ID (e.g. LPS-202601)"
+              className="input-field pl-10 uppercase font-semibold"
             />
           </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="px-6 py-3 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary-dark transition"
-          >
+          <button type="submit" disabled={loading} className="btn-primary px-6 shrink-0">
             {loading ? 'Checking...' : 'Track'}
           </button>
         </form>
       </div>
 
       {order && (
-        <div className="bg-white rounded-3xl border border-gray-100 p-6 sm:p-8 shadow-card space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-100">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 p-4 sm:p-8 shadow-card space-y-5 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100">
             <div>
               <p className="text-xs font-bold text-gray-400 uppercase">Order Number</p>
-              <h2 className="text-xl font-extrabold text-primary-dark">{order.orderNumber}</h2>
+              <h2 className="text-lg sm:text-xl font-extrabold text-primary-dark">
+                {order.orderNumber}
+              </h2>
               <p className="text-xs text-gray-500">Placed on {formatDate(order.createdAt)}</p>
             </div>
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               <span
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold ${
                   order.orderStatus === 'Cancelled'
                     ? 'bg-red-50 text-red-600'
                     : 'bg-primary-light text-primary-dark'
@@ -112,21 +110,20 @@ const OrderTrackingPage = () => {
             </div>
           </div>
 
-          {/* Visual Order Progress Timeline */}
           {order.orderStatus === 'Cancelled' ? (
-            <div className="p-4 rounded-2xl bg-red-50 border border-red-100 flex items-center gap-3 text-red-700 text-sm font-semibold">
+            <div className="p-4 rounded-2xl bg-red-50 border border-red-100 flex items-center gap-3 text-red-700 text-xs sm:text-sm font-semibold">
               <XCircle className="w-6 h-6 shrink-0" />
               <span>This order was cancelled. Any prepaid amount has been marked for refund.</span>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-6 gap-3">
+            <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
               {ORDER_STEPS.map((s, idx) => {
                 const Icon = s.icon;
                 const completed = idx <= currentStepIdx;
                 return (
                   <div
                     key={s.status}
-                    className={`p-3 rounded-2xl border text-center flex flex-col items-center gap-2 transition ${
+                    className={`p-3 rounded-2xl border text-center flex flex-col items-center gap-1.5 transition ${
                       completed
                         ? 'bg-primary-light/70 border-primary/30 text-primary-dark'
                         : 'bg-surface border-gray-100 text-gray-400'
@@ -146,7 +143,6 @@ const OrderTrackingPage = () => {
             </div>
           )}
 
-          {/* Delivery Info & Items */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-surface rounded-2xl p-4">
             <div>
               <p className="font-bold text-gray-400 uppercase mb-1">Delivery Schedule</p>
@@ -174,20 +170,20 @@ const OrderTrackingPage = () => {
                 key={idx}
                 className="flex items-center justify-between gap-3 py-2 border-b border-gray-50 last:border-0"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={resolveImageUrl(item.image)}
                     alt={item.name}
-                    className="w-12 h-12 rounded-xl object-cover bg-surface"
+                    className="w-12 h-12 rounded-xl object-cover bg-surface shrink-0"
                   />
-                  <div>
-                    <p className="text-sm font-bold text-ink">{item.name}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-ink truncate">{item.name}</p>
                     <p className="text-xs text-gray-500">
                       {item.quantity} × {item.unitLabel}
                     </p>
                   </div>
                 </div>
-                <span className="text-sm font-extrabold text-ink">
+                <span className="text-sm font-extrabold text-ink shrink-0">
                   {formatPrice(item.lineTotal)}
                 </span>
               </div>

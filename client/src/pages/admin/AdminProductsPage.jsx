@@ -138,20 +138,20 @@ const AdminProductsPage = () => {
           <p className="text-xs text-gray-500">Add, edit, price, and feature grocery items</p>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <div className="relative">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <div className="relative flex-1 min-w-[160px] sm:flex-initial">
             <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search products..."
-              className="pl-9 pr-3 py-2 rounded-xl border border-gray-200 bg-white text-xs focus:outline-none focus:border-primary"
+              className="w-full pl-9 pr-3 py-2 min-h-[40px] rounded-xl border border-gray-200 bg-white text-xs focus:outline-none focus:border-primary"
             />
           </div>
           <button
             onClick={openCreate}
-            className="px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark inline-flex items-center gap-1.5"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark inline-flex items-center gap-1.5 shrink-0"
           >
             <Plus className="w-4 h-4" /> Add Product
           </button>
@@ -251,8 +251,8 @@ const AdminProductsPage = () => {
 
       {/* Add/Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-end sm:items-center justify-center sm:p-4">
+          <div className="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl safe-pb-lg">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
               <h3 className="text-lg font-extrabold text-ink">
                 {editingId ? 'Edit Product' : 'Add New Product'}

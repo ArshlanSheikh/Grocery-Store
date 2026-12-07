@@ -130,21 +130,23 @@ const AdminLayout = () => {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
-          <div className="relative z-10 w-64 h-full">{SidebarContent}</div>
+          <div className="relative z-10 w-[82vw] max-w-[260px] h-full">{SidebarContent}</div>
         </div>
       )}
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-4 sm:px-6 h-16 flex items-center justify-between gap-4 no-print">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 no-print">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
+              type="button"
+              aria-label="Open admin menu"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl bg-surface text-ink"
+              className="lg:hidden w-10 h-10 rounded-xl bg-surface text-ink flex items-center justify-center shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-base sm:text-lg font-extrabold text-ink">
+            <h1 className="text-sm sm:text-lg font-extrabold text-ink truncate">
               Store Operations &amp; Analytics
             </h1>
           </div>
@@ -157,7 +159,7 @@ const AdminLayout = () => {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-[1400px] w-full mx-auto">
+        <main className="flex-1 p-3 sm:p-6 max-w-[1400px] w-full mx-auto min-w-0">
           <Outlet />
         </main>
       </div>

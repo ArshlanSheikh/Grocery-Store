@@ -72,27 +72,29 @@ const ProductCard = ({ product, onQuickView }) => {
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-gray-100 p-3 sm:p-4 shadow-card hover:shadow-elevated hover:border-primary/25 transition-all duration-200 flex flex-col justify-between relative">
-      {/* Top Badges & Quick Actions */}
-      <div className="flex items-center justify-between gap-2 mb-2 min-h-[24px]">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          {product.discountPercent > 0 && (
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-accent text-white">
-              {product.discountPercent}% OFF
-            </span>
-          )}
-          {isOutOfStock ? (
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-red-600">
-              Out of Stock
-            </span>
-          ) : product.stock <= product.lowStockThreshold ? (
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700">
-              Only {product.stock} left
-            </span>
-          ) : null}
-        </div>
+    <article className="group bg-white rounded-2xl border border-gray-100 p-2.5 xs:p-3 sm:p-3.5 shadow-card hover:shadow-elevated hover:border-primary/25 transition-all duration-200 flex flex-col h-full relative min-w-0">
+      {/* Image Frame with non-overlapping corner badges */}
+      <div className="relative bg-surface rounded-xl overflow-hidden aspect-[4/3] mb-2.5 shrink-0">
+        <Link to={`/product/${product.slug}`} className="block w-full h-full">
+          <img
+            src={resolveImageUrl(product.images?.[0])}
+            alt={product.name}
+            loading="lazy"
+            className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${
+              isOutOfStock ? 'opacity-55 grayscale-[30%]' : ''
+            }`}
+          />
+        </Link>
 
-        <div className="flex items-center gap-1">
+        {/* Discount Badge (pinned top-left inside frame) */}
+        {product.discountPercent > 0 && (
+          <span className="pointer-events-none absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-accent text-white shadow-sm leading-tight">
+            {product.discountPercent}% OFF
+          </span>
+        )}
+
+        {/* Quick Actions (top-right, touch friendly without blocking image) */}
+        <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
           {onQuickView && (
             <button
               type="button"
@@ -101,8 +103,8 @@ const ProductCard = ({ product, onQuickView }) => {
                 e.stopPropagation();
                 onQuickView(product);
               }}
-              aria-label="Quick view"
-              className="w-7 h-7 rounded-full bg-gray-50 text-gray-500 hover:bg-primary-light hover:text-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
+              aria-label={`Quick view ${product.name}`}
+              className="hidden sm:flex w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm text-gray-600 hover:bg-primary-light hover:text-primary items-center justify-center opacity-0 group-hover:opacity-100 shadow-sm transition"
             >
               <Eye className="w-3.5 h-3.5" />
             </button>
@@ -110,35 +112,31 @@ const ProductCard = ({ product, onQuickView }) => {
           <button
             type="button"
             onClick={handleWishlist}
-            aria-label="Toggle wishlist"
-            className={`w-7 h-7 rounded-full flex items-center justify-center transition ${
+            aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+            className={`w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition ${
               isWishlisted
                 ? 'bg-red-50 text-red-500'
-                : 'bg-gray-50 text-gray-400 hover:text-red-500'
+                : 'bg-white/90 backdrop-blur-sm text-gray-500 hover:text-red-500'
             }`}
           >
             <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-red-500' : ''}`} />
           </button>
         </div>
+
+        {/* Out of stock overlay pill */}
+        {isOutOfStock && (
+          <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
+            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gray-900/80 text-white">
+              Out of Stock
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Product Image */}
-      <Link
-        to={`/product/${product.slug}`}
-        className="block bg-surface rounded-xl overflow-hidden aspect-[4/3] mb-3 relative"
-      >
-        <img
-          src={resolveImageUrl(product.images?.[0])}
-          alt={product.name}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-        />
-      </Link>
-
       {/* Product Info */}
-      <div className="flex-1 flex flex-col">
-        <div className="flex items-center justify-between text-[11px] text-gray-400 font-medium mb-1">
-          <span className="truncate">{product.brand}</span>
+      <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] xs:text-[11px] text-gray-400 font-medium mb-1">
+          <span className="truncate min-w-0">{product.brand}</span>
           <span className="flex items-center gap-0.5 text-amber-500 font-semibold shrink-0">
             <Star className="w-3 h-3 fill-amber-400" />
             {product.ratingsAverage?.toFixed(1) || '4.5'}
@@ -147,45 +145,56 @@ const ProductCard = ({ product, onQuickView }) => {
 
         <Link
           to={`/product/${product.slug}`}
-          className="text-sm font-bold text-ink line-clamp-2 hover:text-primary transition leading-snug mb-1"
+          className="text-xs xs:text-[13px] sm:text-sm font-bold text-ink line-clamp-2 hover:text-primary transition leading-snug min-h-[2.35rem] mb-1.5"
         >
           {product.name}
         </Link>
 
-        <p className="text-xs text-gray-500 mb-3">{product.unitLabel}</p>
+        <div className="flex items-center justify-between gap-1 mb-2.5 min-w-0">
+          <span className="inline-block px-2 py-0.5 rounded-md bg-surface text-[11px] font-semibold text-gray-600 truncate max-w-full">
+            {product.unitLabel}
+          </span>
+          {!isOutOfStock && product.stock <= product.lowStockThreshold && (
+            <span className="text-[10px] font-bold text-amber-700 shrink-0">
+              {product.stock} left
+            </span>
+          )}
+        </div>
 
-        {/* Price + Action */}
-        <div className="mt-auto pt-1">
-          <div className="flex items-baseline gap-2 mb-2.5">
-            <span className="text-lg font-extrabold text-ink tracking-tight">
+        {/* Bottom Price + Tactile Add / Stepper */}
+        <div className="mt-auto pt-1 space-y-2">
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <span className="text-base sm:text-lg font-extrabold text-ink tracking-tight leading-none">
               ₹{whole}
-              {dec !== '00' && <sup className="text-xs font-bold">.{dec}</sup>}
+              {dec !== '00' && <sup className="text-[10px] font-bold">.{dec}</sup>}
             </span>
             {product.regularPrice > product.discountedPrice && (
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-[11px] text-gray-400 line-through leading-none">
                 ₹{product.regularPrice}
               </span>
             )}
           </div>
 
           {cartItem ? (
-            <div className="flex items-center justify-between bg-primary text-white rounded-xl p-1 shadow-sm">
+            <div className="flex items-center justify-between bg-primary text-white rounded-xl p-0.5 shadow-sm min-h-[40px]">
               <button
                 type="button"
                 disabled={busy}
                 onClick={(e) => handleStep(e, -step)}
-                className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition"
-                aria-label="Decrease quantity"
+                className="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 active:bg-white/30 flex items-center justify-center transition"
+                aria-label={`Decrease quantity of ${product.name}`}
               >
                 <Minus className="w-4 h-4" />
               </button>
-              <span className="text-sm font-bold px-2">{cartItem.quantity}</span>
+              <span className="text-xs sm:text-sm font-extrabold px-1.5 tabular-nums">
+                {cartItem.quantity}
+              </span>
               <button
                 type="button"
                 disabled={busy || cartItem.quantity + step > product.stock}
                 onClick={(e) => handleStep(e, step)}
-                className="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 disabled:opacity-40 flex items-center justify-center transition"
-                aria-label="Increase quantity"
+                className="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 active:bg-white/30 disabled:opacity-40 flex items-center justify-center transition"
+                aria-label={`Increase quantity of ${product.name}`}
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -195,15 +204,15 @@ const ProductCard = ({ product, onQuickView }) => {
               type="button"
               disabled={isOutOfStock || busy}
               onClick={handleAdd}
-              className="w-full py-2 px-3 rounded-xl bg-primary-light text-primary-dark font-bold text-sm hover:bg-primary hover:text-white disabled:bg-gray-100 disabled:text-gray-400 transition flex items-center justify-center gap-1.5 border border-primary/15"
+              className="w-full min-h-[40px] py-2 px-3 rounded-xl bg-primary-light text-primary-dark font-extrabold text-xs sm:text-sm hover:bg-primary hover:text-white active:scale-[0.98] disabled:bg-gray-100 disabled:text-gray-400 transition flex items-center justify-center gap-1 border border-primary/20"
             >
-              <Plus className="w-4 h-4" />
-              {isOutOfStock ? 'Unavailable' : 'Add'}
+              {!isOutOfStock && <Plus className="w-3.5 h-3.5 stroke-[2.75]" />}
+              {isOutOfStock ? 'Unavailable' : 'ADD'}
             </button>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

@@ -9,7 +9,7 @@ const EmptyState = ({
   actionTo,
   onAction,
 }) => (
-  <div className="bg-white rounded-2xl border border-gray-100 shadow-card p-10 text-center flex flex-col items-center justify-center">
+  <div className="bg-white rounded-2xl border border-gray-100 shadow-card p-6 sm:p-10 text-center flex flex-col items-center justify-center">
     <div className="w-16 h-16 rounded-2xl bg-primary-light text-primary flex items-center justify-center mb-4">
       <Icon className="w-8 h-8" />
     </div>

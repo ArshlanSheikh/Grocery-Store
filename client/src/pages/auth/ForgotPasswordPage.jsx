@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Mail, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
+import BrandLogo from '../../components/common/BrandLogo';
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
@@ -28,7 +29,10 @@ const ForgotPasswordPage = () => {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-3 xs:px-4 py-6 sm:py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-elevated p-5 sm:p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200/80 shadow-card p-5 sm:p-8">
+        <div className="mb-4">
+          <BrandLogo size="sm" />
+        </div>
         <h1 className="text-xl sm:text-2xl font-extrabold text-ink mb-1">Forgot Password</h1>
         <p className="text-xs sm:text-sm text-gray-500 mb-6">
           Enter your registered email address to generate a password reset link.

@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { loginUser } from '../../store/authSlice';
 import { syncCartOnLogin } from '../../store/cartSlice';
 import { fetchWishlist } from '../../store/wishlistSlice';
+import BrandLogo from '../../components/common/BrandLogo';
 
 const LoginPage = () => {
   const dispatch = useDispatch();
@@ -40,10 +41,10 @@ const LoginPage = () => {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-3 xs:px-4 py-6 sm:py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-elevated p-5 sm:p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200/80 shadow-card p-5 sm:p-8">
         <div className="text-center mb-5 sm:mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-primary text-white font-black text-lg flex items-center justify-center mx-auto mb-3">
-            LP
+          <div className="flex justify-center mb-3">
+            <BrandLogo size="lg" />
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-ink">Customer Sign In</h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">

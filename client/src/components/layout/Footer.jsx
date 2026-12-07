@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { Phone, Mail, MapPin, Clock, MessageCircle, ShieldCheck, Truck, Leaf } from 'lucide-react';
+import BrandLogo from '../common/BrandLogo';
 
 const Footer = () => {
   const { settings, categories } = useSelector((s) => s.store);
@@ -44,14 +45,13 @@ const Footer = () => {
       {/* Main Footer Grid */}
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center font-black text-white">
-              LP
-            </div>
-            <div>
-              <h3 className="text-lg font-extrabold">{settings.storeName || 'Low Price Store'}</h3>
-              <p className="text-[11px] text-green-200">{settings.tagline}</p>
-            </div>
+          <div className="mb-3">
+            <BrandLogo
+              variant="dark"
+              size="md"
+              storeName={settings.storeName}
+              subtitle={settings.tagline}
+            />
           </div>
           <p className="text-xs text-green-100 leading-relaxed mb-4">
             Your trusted neighborhood online supermarket delivering fresh fruits, vegetables, staples, dairy, and household essentials right to your kitchen.

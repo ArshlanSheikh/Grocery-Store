@@ -18,6 +18,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { logoutUser } from '../../store/authSlice';
+import BrandLogo from '../common/BrandLogo';
 
 const NAV_ITEMS = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -46,18 +47,8 @@ const AdminLayout = () => {
   const SidebarContent = (
     <div className="h-full flex flex-col bg-white border-r border-gray-100">
       <div className="px-5 py-5 flex items-center justify-between border-b border-gray-100">
-        <Link to="/admin" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-primary text-white font-black flex items-center justify-center">
-            LP
-          </div>
-          <div>
-            <span className="font-extrabold text-base text-primary-dark block leading-none">
-              Low Price Store
-            </span>
-            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-              Admin Panel
-            </span>
-          </div>
+        <Link to="/admin" className="min-w-0">
+          <BrandLogo size="sm" subtitle="Admin Panel" />
         </Link>
         <button
           onClick={() => setSidebarOpen(false)}

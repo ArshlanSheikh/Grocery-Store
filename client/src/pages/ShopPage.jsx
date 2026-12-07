@@ -323,7 +323,7 @@ const ShopPage = () => {
               {categories.length} aisles
             </span>
           </div>
-          <div className="grid grid-cols-3 xs:grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2">
+          <div className="grid grid-cols-4 xs:grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-x-2 gap-y-3">
             {categories.map((cat) => {
               const active = selectedCategory === cat.slug;
               return (
@@ -334,18 +334,26 @@ const ShopPage = () => {
                     setSelectedCategory(active ? '' : cat.slug);
                     setPage(1);
                   }}
-                  className={`p-2 rounded-xl border text-center flex flex-col items-center transition min-w-0 ${
-                    active
-                      ? 'border-primary bg-primary-light/70'
-                      : 'border-gray-100 bg-surface/60 hover:border-primary/40'
-                  }`}
+                  className="text-center flex flex-col items-center transition min-w-0 group"
                 >
-                  <img
-                    src={resolveImageUrl(cat.image)}
-                    alt={cat.name}
-                    className="w-11 h-11 rounded-xl object-cover mb-1.5"
-                  />
-                  <span className="text-[11px] font-bold text-ink line-clamp-2 leading-tight">
+                  <div
+                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden mb-1.5 transition ${
+                      active
+                        ? 'ring-2 ring-primary ring-offset-2'
+                        : 'ring-1 ring-black/5 group-hover:ring-primary/40'
+                    }`}
+                  >
+                    <img
+                      src={resolveImageUrl(cat.image)}
+                      alt={cat.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span
+                    className={`text-[11px] font-semibold line-clamp-2 leading-tight ${
+                      active ? 'text-primary-dark font-bold' : 'text-ink'
+                    }`}
+                  >
                     {cat.name}
                   </span>
                 </button>

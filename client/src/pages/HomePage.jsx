@@ -3,18 +3,16 @@ import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import {
   ArrowRight,
-  Sparkles,
-  Tag,
   ShieldCheck,
   Truck,
   Leaf,
   BadgePercent,
   Star,
   Mail,
-  Clock,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../api/axios';
+import HeroSlider from '../components/home/HeroSlider';
 import ProductCard from '../components/common/ProductCard';
 import QuickViewModal from '../components/common/QuickViewModal';
 import { ProductCardSkeleton, CategoryCardSkeleton } from '../components/common/Skeletons';
@@ -92,206 +90,65 @@ const HomePage = () => {
   const spotlightDeal = dailyDeals[0];
 
   return (
-    <div className="space-y-8 sm:space-y-12 pb-10">
-      {/* 1. Compact Mobile-First Hero Banner */}
-      <section className="app-container pt-3 sm:pt-5">
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-[28px] bg-gradient-to-br from-[#0F4C3A] via-primary-dark to-[#14532D] text-white p-4 xs:p-5 sm:p-8 lg:p-12 shadow-elevated">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center relative z-10">
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-bold text-lime-300 max-w-full">
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">
-                  {settings.tagline || 'Everything You Need, At Prices You Love.'}
-                </span>
-              </span>
+    <div className="space-y-7 sm:space-y-10 pb-8">
+      {/* 1. Promotional Banner Slider */}
+      <HeroSlider freeDeliveryThreshold={settings.freeDeliveryThreshold || 499} />
 
-              <h1
-                className="font-extrabold leading-[1.14] tracking-tight"
-                style={{ fontSize: 'clamp(1.45rem, 4.2vw, 2.9rem)' }}
-              >
-                Fresh <span className="text-lime-300">Groceries</span> Delivered Fast To Your Door
-              </h1>
-
-              <p className="text-xs sm:text-base text-green-100 max-w-xl leading-relaxed">
-                Farm-fresh fruits, vegetables, dairy, aged basmati rice, and everyday essentials at unbeatable local prices.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
-                <Link
-                  to="/shop"
-                  className="min-h-[44px] px-5 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-lime-400 text-primary-dark font-extrabold text-xs sm:text-sm hover:bg-lime-300 transition inline-flex items-center gap-1.5 shadow-md"
-                >
-                  Shop Now <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/shop?dailyDeal=true"
-                  className="min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm transition inline-flex items-center"
-                >
-                  Daily Deals
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[11px] sm:text-xs text-green-100 font-semibold">
-                <span className="flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-lime-300 shrink-0" /> Free over ₹
-                  {settings.freeDeliveryThreshold || 499}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-lime-300 shrink-0" /> 30–90 min slots
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-lime-300 shrink-0" /> Code{' '}
-                  <strong className="text-white">WELCOME20</strong>
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 hidden sm:flex justify-center">
-              <div className="relative w-full max-w-md">
-                <img
-                  src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80"
-                  alt="Fresh grocery basket"
-                  className="rounded-3xl object-cover w-full h-56 lg:h-80 shadow-2xl border-4 border-white/15"
-                />
-                <div className="absolute -bottom-4 -left-4 bg-white text-ink rounded-2xl p-3.5 shadow-xl hidden md:flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center font-extrabold">
-                    40%
-                  </div>
-                  <div>
-                    <p className="text-xs font-extrabold">Daily Produce Saver</p>
-                    <p className="text-[11px] text-gray-500">Fresh harvest every 6 AM</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-lime-400/10 blur-3xl pointer-events-none" />
-        </div>
-      </section>
-
-      {/* 2. Shop by Categories (Compact Blinkit/Zepto Tile Grid) */}
-      <section className="app-container">
-        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+      {/* 2. Compact Shop by Category Navigator */}
+      <section className="app-container" aria-labelledby="categories-heading">
+        <div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
           <div className="min-w-0">
-            <h2 className="section-heading">Shop by Categories</h2>
-            <p className="text-xs sm:text-sm text-gray-500 truncate">
-              Explore {categories.length || 16} fresh grocery aisles
-            </p>
+            <h2 id="categories-heading" className="section-heading">
+              Shop by Category
+            </h2>
           </div>
           <Link
             to="/shop?browse=categories"
             className="text-xs sm:text-sm font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 shrink-0 min-h-[36px]"
           >
-            View All <ArrowRight className="w-4 h-4" />
+            See all <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-3 xs:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2 sm:gap-3">
-          {categories.length === 0
-            ? Array.from({ length: 8 }).map((_, idx) => <CategoryCardSkeleton key={idx} />)
-            : categories.map((cat) => (
-                <Link
-                  key={cat._id}
-                  to={`/shop?category=${cat.slug}`}
-                  className="group bg-white rounded-2xl border border-gray-100 p-2 sm:p-3 shadow-card hover:shadow-elevated hover:border-primary/30 transition flex flex-col items-center text-center min-w-0"
-                >
-                  <div
-                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden mb-1.5 sm:mb-2 flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: cat.bgColor || '#F0FDF4' }}
+        <div className="relative">
+          <div className="grid grid-rows-2 grid-flow-col auto-cols-[74px] xs:auto-cols-[80px] md:grid-rows-none md:grid-flow-row md:grid-cols-6 lg:grid-cols-8 gap-x-2.5 gap-y-3 sm:gap-x-4 sm:gap-y-5 overflow-x-auto md:overflow-visible snap-x no-scrollbar -mx-3 xs:-mx-4 px-3 xs:px-4 md:mx-0 md:px-0 pb-1">
+            {categories.length === 0
+              ? Array.from({ length: 8 }).map((_, idx) => <CategoryCardSkeleton key={idx} />)
+              : categories.map((cat) => (
+                  <Link
+                    key={cat._id}
+                    to={`/shop?category=${cat.slug}`}
+                    className="group snap-start flex flex-col items-center text-center min-w-0 py-0.5 focus:outline-none"
                   >
-                    <img
-                      src={resolveImageUrl(cat.image)}
-                      alt={cat.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
-                  </div>
-                  <span className="text-[11px] sm:text-xs font-bold text-ink group-hover:text-primary line-clamp-2 leading-tight">
-                    {cat.name}
-                  </span>
-                </Link>
-              ))}
+                    <div
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden mb-1.5 flex items-center justify-center shrink-0 ring-1 ring-black/5 group-hover:ring-primary/40 transition"
+                      style={{ backgroundColor: cat.bgColor || '#F0FDF4' }}
+                    >
+                      <img
+                        src={resolveImageUrl(cat.image)}
+                        alt={cat.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                      />
+                    </div>
+                    <span className="text-[11px] sm:text-xs font-semibold text-ink group-hover:text-primary line-clamp-2 leading-tight px-0.5">
+                      {cat.name}
+                    </span>
+                  </Link>
+                ))}
+          </div>
+
+          {/* Subtle right-edge scroll cue on mobile */}
+          <div
+            className="pointer-events-none absolute right-0 top-0 bottom-0 w-7 bg-gradient-to-l from-surface to-transparent md:hidden"
+            aria-hidden="true"
+          />
         </div>
       </section>
 
-      {/* 3. Promotional Banners (Swipeable on mobile, 3-col grid on md+) */}
+      {/* 3. Best Selling Groceries */}
       <section className="app-container">
-        <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-3 xs:-mx-4 px-3 xs:px-4 md:mx-0 md:px-0">
-          <div className="w-[84%] xs:w-[76%] md:w-auto shrink-0 snap-start rounded-2xl sm:rounded-3xl bg-primary-dark text-white p-4 sm:p-6 flex items-center justify-between gap-3 min-h-[144px] sm:min-h-[175px]">
-            <div className="min-w-0 flex-1 space-y-2">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-lime-300 block">
-                Express Perk
-              </span>
-              <h3 className="text-base sm:text-xl font-extrabold leading-snug">
-                Free Delivery Over ₹{settings.freeDeliveryThreshold || 499}
-              </h3>
-              <Link
-                to="/shop"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full bg-white text-primary-dark text-xs font-extrabold hover:bg-lime-300 transition"
-              >
-                Shop Now <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80"
-              alt="Fresh produce"
-              loading="lazy"
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 border-2 border-white/20"
-            />
-          </div>
-
-          <div className="w-[84%] xs:w-[76%] md:w-auto shrink-0 snap-start rounded-2xl sm:rounded-3xl bg-accent text-white p-4 sm:p-6 flex items-center justify-between gap-3 min-h-[144px] sm:min-h-[175px]">
-            <div className="min-w-0 flex-1 space-y-2">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-orange-100 block">
-                Quick Checkout
-              </span>
-              <h3 className="text-base sm:text-xl font-extrabold leading-snug">
-                20% OFF First Order: WELCOME20
-              </h3>
-              <Link
-                to="/shop?dailyDeal=true"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full bg-white text-accent text-xs font-extrabold hover:bg-orange-50 transition"
-              >
-                Grab Offer <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80"
-              alt="Fresh tomatoes"
-              loading="lazy"
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 border-2 border-white/25"
-            />
-          </div>
-
-          <div className="w-[84%] xs:w-[76%] md:w-auto shrink-0 snap-start rounded-2xl sm:rounded-3xl bg-amber-300 text-ink p-4 sm:p-6 flex items-center justify-between gap-3 min-h-[144px] sm:min-h-[175px]">
-            <div className="min-w-0 flex-1 space-y-2">
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-900 block">
-                Pantry Staples
-              </span>
-              <h3 className="text-base sm:text-xl font-extrabold leading-snug">
-                Up to 30% OFF Rice, Atta &amp; Oils
-              </h3>
-              <Link
-                to="/shop?category=rice-atta-and-grains"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full bg-ink text-white text-xs font-extrabold hover:bg-primary-dark transition"
-              >
-                Explore <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-            <img
-              src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80"
-              alt="Rice and grains"
-              loading="lazy"
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shrink-0 border-2 border-white/40"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Best Selling Groceries */}
-      <section className="app-container">
-        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4">
           <div className="min-w-0">
             <h2 className="section-heading">Best Selling Groceries</h2>
             <p className="text-xs sm:text-sm text-gray-500 truncate">
@@ -306,7 +163,7 @@ const HomePage = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-4 lg:gap-5">
           {loading
             ? Array.from({ length: 4 }).map((_, i) => <ProductCardSkeleton key={i} />)
             : bestSellers.map((prod) => (
@@ -319,9 +176,83 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* 4. Focused Offer Strip */}
+      <section className="app-container">
+        <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-3 xs:-mx-4 px-3 xs:px-4 md:mx-0 md:px-0">
+          <div className="w-[82%] xs:w-[74%] md:w-auto shrink-0 snap-start rounded-xl sm:rounded-2xl bg-primary-dark text-white p-4 sm:p-5 flex items-center justify-between gap-3 min-h-[132px]">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-lime-300 block">
+                Express Delivery
+              </span>
+              <h3 className="text-sm sm:text-lg font-extrabold leading-snug">
+                Free Delivery Over ₹{settings.freeDeliveryThreshold || 499}
+              </h3>
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-1 text-xs font-bold text-lime-300 hover:underline pt-0.5"
+              >
+                Shop Now <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80"
+              alt="Fresh produce"
+              loading="lazy"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0 border border-white/15"
+            />
+          </div>
+
+          <div className="w-[82%] xs:w-[74%] md:w-auto shrink-0 snap-start rounded-xl sm:rounded-2xl bg-[#FFF7ED] border border-orange-200/80 text-ink p-4 sm:p-5 flex items-center justify-between gap-3 min-h-[132px]">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-accent block">
+                First Order Coupon
+              </span>
+              <h3 className="text-sm sm:text-lg font-extrabold leading-snug">
+                20% OFF With WELCOME20
+              </h3>
+              <Link
+                to="/shop?dailyDeal=true"
+                className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline pt-0.5"
+              >
+                Grab Offer <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80"
+              alt="Fresh tomatoes"
+              loading="lazy"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0"
+            />
+          </div>
+
+          <div className="w-[82%] xs:w-[74%] md:w-auto shrink-0 snap-start rounded-xl sm:rounded-2xl bg-[#FEFCE8] border border-amber-200/80 text-ink p-4 sm:p-5 flex items-center justify-between gap-3 min-h-[132px]">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">
+                Pantry Staples
+              </span>
+              <h3 className="text-sm sm:text-lg font-extrabold leading-snug">
+                Up to 30% OFF Rice &amp; Oils
+              </h3>
+              <Link
+                to="/shop?category=rice-atta-and-grains"
+                className="inline-flex items-center gap-1 text-xs font-bold text-amber-900 hover:underline pt-0.5"
+              >
+                Explore <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+            <img
+              src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80"
+              alt="Rice and grains"
+              loading="lazy"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 5. Daily Deals & Discounts + Spotlight Deal */}
       <section className="app-container">
-        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4">
           <div className="min-w-0">
             <h2 className="section-heading">Daily Deals &amp; Discounts</h2>
             <p className="text-xs sm:text-sm text-gray-500 truncate">
@@ -350,21 +281,21 @@ const HomePage = () => {
           </div>
 
           {spotlightDeal && (
-            <div className="lg:col-span-4 bg-white rounded-2xl sm:rounded-3xl border-2 border-primary/20 p-4 sm:p-6 shadow-elevated flex flex-col justify-between">
+            <div className="lg:col-span-4 bg-white rounded-2xl border border-gray-200/90 p-4 sm:p-5 shadow-card flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-primary-light text-primary-dark text-xs font-extrabold">
+                  <span className="px-2.5 py-1 rounded-md bg-primary-light text-primary-dark text-xs font-extrabold">
                     Deal Of The Week
                   </span>
                   {spotlightDeal.discountPercent > 0 && (
-                    <span className="px-2.5 py-1 rounded-full bg-accent text-white text-xs font-bold">
+                    <span className="px-2 py-0.5 rounded-md bg-accent text-white text-xs font-bold">
                       Save {spotlightDeal.discountPercent}%
                     </span>
                   )}
                 </div>
                 <Link
                   to={`/product/${spotlightDeal.slug}`}
-                  className="block bg-surface rounded-2xl overflow-hidden mb-3.5 aspect-[4/3]"
+                  className="block bg-surface rounded-xl overflow-hidden mb-3.5 aspect-[4/3]"
                 >
                   <img
                     src={resolveImageUrl(spotlightDeal.images?.[0])}
@@ -373,7 +304,7 @@ const HomePage = () => {
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </Link>
-                <p className="text-xs font-semibold text-primary mb-1">{spotlightDeal.brand}</p>
+                <p className="text-xs font-semibold text-primary mb-0.5">{spotlightDeal.brand}</p>
                 <Link
                   to={`/product/${spotlightDeal.slug}`}
                   className="text-base sm:text-lg font-extrabold text-ink hover:text-primary block mb-1.5"
@@ -395,10 +326,7 @@ const HomePage = () => {
                   </span>
                   <span className="text-xs text-gray-500">/ {spotlightDeal.unitLabel}</span>
                 </div>
-                <Link
-                  to={`/product/${spotlightDeal.slug}`}
-                  className="btn-primary w-full"
-                >
+                <Link to={`/product/${spotlightDeal.slug}`} className="btn-primary w-full">
                   Grab This Deal <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -408,9 +336,9 @@ const HomePage = () => {
       </section>
 
       {/* 6. Fresh Fruits & Vegetables */}
-      <section className="bg-primary-light/60 py-7 sm:py-10 border-y border-green-100">
+      <section className="bg-primary-light/50 py-7 sm:py-9 border-y border-green-100">
         <div className="app-container">
-          <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+          <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4">
             <div className="min-w-0">
               <h2 className="section-heading">Fresh Fruits &amp; Vegetables</h2>
               <p className="text-xs sm:text-sm text-gray-600 truncate">
@@ -424,7 +352,7 @@ const HomePage = () => {
               Shop Produce <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-4 lg:gap-5">
             {freshProduce.slice(0, 4).map((prod) => (
               <ProductCard
                 key={prod._id}
@@ -438,7 +366,7 @@ const HomePage = () => {
 
       {/* 7. Featured Grocery Essentials */}
       <section className="app-container">
-        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4">
           <div className="min-w-0">
             <h2 className="section-heading">Featured Grocery Essentials</h2>
             <p className="text-xs sm:text-sm text-gray-500 truncate">
@@ -452,7 +380,7 @@ const HomePage = () => {
             See All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-4 lg:gap-5">
           {featuredProducts.slice(0, 4).map((prod) => (
             <ProductCard
               key={prod._id}
@@ -465,7 +393,7 @@ const HomePage = () => {
 
       {/* 8. Recently Added */}
       <section className="app-container">
-        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-5">
+        <div className="flex items-center justify-between gap-3 mb-3.5 sm:mb-4">
           <div className="min-w-0">
             <h2 className="section-heading">Recently Added to Store</h2>
             <p className="text-xs sm:text-sm text-gray-500 truncate">
@@ -479,7 +407,7 @@ const HomePage = () => {
             Explore New <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3 sm:gap-4 lg:gap-5">
           {recentProducts.slice(0, 4).map((prod) => (
             <ProductCard
               key={prod._id}
@@ -490,44 +418,40 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* 9. Why Choose Low Price Store */}
-      <section className="app-container">
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-card p-4 sm:p-8 lg:p-10">
-          <div className="text-center max-w-xl mx-auto mb-5 sm:mb-8">
-            <h2 className="section-heading mb-1.5">Why Choose Low Price Store?</h2>
-            <p className="text-xs sm:text-sm text-gray-500">
-              Built for busy families who refuse to compromise on freshness or savings.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      {/* 9. Clean Retail Value Strip (No nested card-in-card clutter) */}
+      <section className="bg-white border-y border-gray-200/80 py-6 sm:py-8">
+        <div className="app-container">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {[
               {
                 icon: BadgePercent,
                 title: 'Everyday Wholesale Prices',
-                desc: 'Direct sourcing from farms and brands lets us pass up to 35% savings to you.',
+                desc: 'Direct farm & brand sourcing saves up to 35% on weekly groceries.',
               },
               {
                 icon: Leaf,
                 title: '100% Freshness Checked',
-                desc: 'Every fruit, vegetable, and dairy pouch is quality-inspected before dispatch.',
+                desc: 'Produce and dairy quality-inspected before every dispatch.',
               },
               {
                 icon: Truck,
                 title: 'Flexible Same-Day Slots',
-                desc: 'Pick morning, midday, evening, or night delivery windows that fit your schedule.',
+                desc: 'Morning, midday, evening, or night delivery windows.',
               },
               {
                 icon: ShieldCheck,
                 title: 'Safe & Easy Returns',
-                desc: 'Not happy with an item? Instant doorstep replacement or refund with zero hassle.',
+                desc: 'Instant doorstep replacement or refund with zero hassle.',
               },
             ].map((item) => (
-              <div key={item.title} className="p-4 sm:p-5 rounded-2xl bg-surface border border-gray-100">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-primary-light text-primary flex items-center justify-center mb-3">
+              <div key={item.title} className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-primary-light text-primary flex items-center justify-center shrink-0">
                   <item.icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-sm text-ink mb-1">{item.title}</h3>
-                <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                <div className="min-w-0">
+                  <h3 className="font-bold text-sm text-ink mb-0.5">{item.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -536,30 +460,30 @@ const HomePage = () => {
 
       {/* 10. Customer Testimonials */}
       <section className="app-container">
-        <div className="text-center mb-5 sm:mb-6">
+        <div className="mb-4 sm:mb-5">
           <h2 className="section-heading">Loved by Local Families</h2>
           <p className="text-xs sm:text-sm text-gray-500">
             4.8/5 average rating across verified doorstep deliveries
           </p>
         </div>
-        <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-3 xs:-mx-4 px-3 xs:px-4 md:mx-0 md:px-0">
+        <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-3 xs:-mx-4 px-3 xs:px-4 md:mx-0 md:px-0">
           {TESTIMONIALS.map((t) => (
             <div
               key={t.name}
-              className="w-[86%] xs:w-[78%] md:w-auto shrink-0 snap-start bg-white rounded-2xl border border-gray-100 p-4 sm:p-6 shadow-card flex flex-col justify-between"
+              className="w-[84%] xs:w-[76%] md:w-auto shrink-0 snap-start bg-white rounded-xl sm:rounded-2xl border border-gray-200/80 p-4 sm:p-5 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-1 text-amber-400 mb-2.5">
+                <div className="flex items-center gap-1 text-amber-400 mb-2">
                   {Array.from({ length: t.rating }).map((_, idx) => (
-                    <Star key={idx} className="w-4 h-4 fill-amber-400" />
+                    <Star key={idx} className="w-3.5 h-3.5 fill-amber-400" />
                   ))}
                 </div>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
                   &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-primary-light text-primary-dark font-extrabold text-xs flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-2.5 pt-3 border-t border-gray-100">
+                <div className="w-8 h-8 rounded-full bg-primary-light text-primary-dark font-extrabold text-xs flex items-center justify-center shrink-0">
                   {t.name[0]}
                 </div>
                 <div className="min-w-0">
@@ -574,16 +498,16 @@ const HomePage = () => {
 
       {/* 11. Newsletter Subscription */}
       <section className="app-container">
-        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-primary-dark to-primary text-white p-5 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="rounded-xl sm:rounded-2xl bg-primary-dark text-white p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="max-w-lg min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-lime-300 uppercase tracking-wider mb-1">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-lime-300 uppercase tracking-wider mb-1">
               <Mail className="w-3.5 h-3.5" /> Weekly Savings Club
             </span>
             <h2 className="text-lg sm:text-2xl font-extrabold mb-1 leading-snug">
               Get Exclusive Grocery Coupons &amp; Fresh Harvest Alerts
             </h2>
             <p className="text-xs sm:text-sm text-green-100">
-              Subscribe to receive weekend combo offers and seasonal fruit arrivals. Zero spam.
+              Subscribe to receive weekend combo offers and seasonal fruit arrivals.
             </p>
           </div>
           <form

@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Mail, Lock, ShieldCheck, ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { loginUser } from '../../store/authSlice';
+import BrandLogo from '../../components/common/BrandLogo';
 
 const AdminLoginPage = () => {
   const dispatch = useDispatch();
@@ -38,10 +39,10 @@ const AdminLoginPage = () => {
 
   return (
     <div className="min-h-screen bg-surface flex items-center justify-center px-3 xs:px-4 py-6 sm:py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-elevated p-5 sm:p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-gray-200/80 shadow-card p-5 sm:p-8">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-primary-dark text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
-            <ShieldCheck className="w-6 h-6" />
+          <div className="flex justify-center mb-3">
+            <BrandLogo size="lg" subtitle="Admin Portal" />
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-ink">Admin Portal Login</h1>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">

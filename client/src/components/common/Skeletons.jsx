@@ -10,9 +10,9 @@ export const ProductCardSkeleton = () => (
 );
 
 export const CategoryCardSkeleton = () => (
-  <div className="bg-white rounded-2xl border border-gray-100 p-2.5 animate-pulse flex flex-col items-center">
-    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gray-100 mb-2" />
-    <div className="h-3 bg-gray-200 rounded w-16" />
+  <div className="p-1 animate-pulse flex flex-col items-center">
+    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gray-200/70 mb-2" />
+    <div className="h-3 bg-gray-200 rounded w-14" />
   </div>
 );
 

@@ -22,6 +22,7 @@ import { openCartDrawer } from '../../store/cartSlice';
 import { logoutUser } from '../../store/authSlice';
 import { formatPrice, resolveImageUrl } from '../../utils/formatters';
 import LocationModal from '../common/LocationModal';
+import BrandLogo from '../common/BrandLogo';
 import MobileBottomNav from './MobileBottomNav';
 
 const Navbar = () => {
@@ -30,7 +31,7 @@ const Navbar = () => {
   const routeLoc = useLocation();
 
   const { user } = useSelector((s) => s.auth);
-  const { items: cartItems, totals } = useSelector((s) => s.cart);
+  const { items: cartItems } = useSelector((s) => s.cart);
   const { products: wishlistProducts } = useSelector((s) => s.wishlist);
   const { settings, categories, location } = useSelector((s) => s.store);
 
@@ -139,7 +140,7 @@ const Navbar = () => {
   };
 
   const SearchDropdown = showSearchDropdown ? (
-    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50 max-h-[60dvh] overflow-y-auto">
+    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50 max-h-[60dvh] overflow-y-auto">
       {searching ? (
         <div className="p-4 text-xs text-gray-500">Searching groceries...</div>
       ) : searchResults.length === 0 ? (
@@ -176,7 +177,7 @@ const Navbar = () => {
 
   return (
     <>
-      <header ref={searchWrapperRef} className="sticky top-0 z-40 bg-white shadow-sm no-print">
+      <header ref={searchWrapperRef} className="sticky top-0 z-40 bg-white border-b border-gray-100 no-print">
         {/* 1. Compact Top Announcement Strip */}
         <div className="bg-primary-dark text-white text-[11px] sm:text-xs py-1.5 px-3 sm:px-4">
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
@@ -195,243 +196,233 @@ const Navbar = () => {
         </div>
 
         {/* 2. Main Header */}
-        <div className="border-b border-gray-100">
-          <div className="max-w-7xl mx-auto px-3 xs:px-4 pt-2.5 pb-2 md:py-3">
-            {/* Top Row: Mobile Location-First Header + Desktop Full Bar */}
-            <div className="flex items-center justify-between gap-2 lg:gap-5">
-              {/* Mobile Brand + Prominent Blinkit/Zepto Delivery Location */}
-              <div className="flex items-center gap-2 min-w-0 flex-1 md:flex-initial">
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(true)}
-                  className="lg:hidden w-10 h-10 -ml-1 rounded-xl text-ink hover:bg-surface flex items-center justify-center shrink-0"
-                  aria-label="Open menu"
-                >
-                  <Menu className="w-5 h-5" />
-                </button>
-
-                <Link to="/" className="flex items-center gap-2 shrink-0">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white font-black text-sm sm:text-lg shadow-sm">
-                    LP
-                  </div>
-                  <div className="hidden md:block leading-tight">
-                    <span className="font-extrabold text-lg lg:text-xl text-primary-dark tracking-tight block">
-                      {settings.storeName || 'Low Price Store'}
-                    </span>
-                    <span className="text-[10px] font-semibold text-gray-400 tracking-wide block">
-                      FRESH GROCERIES DAILY
-                    </span>
-                  </div>
-                </Link>
-
-                {/* Mobile Prominent Delivery Location Selector */}
-                <button
-                  type="button"
-                  onClick={() => setLocationModalOpen(true)}
-                  className="md:hidden flex items-center gap-1.5 min-w-0 flex-1 px-2 py-1 rounded-xl hover:bg-primary-light/60 text-left transition"
-                  aria-label="Change delivery location"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1 text-[11px] font-extrabold text-primary-dark leading-tight">
-                      <Clock className="w-3 h-3 text-primary shrink-0" />
-                      <span className="truncate">Delivery in 30–60 mins</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-xs font-bold text-ink leading-tight mt-0.5">
-                      <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
-                      <span className="truncate">
-                        {location.city ? `${location.city} • ${location.pincode}` : location.pincode}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-gray-500 shrink-0" />
-                    </div>
-                  </div>
-                </button>
-              </div>
-
-              {/* Desktop/Tablet Location Selector */}
+        <div className="max-w-7xl mx-auto px-3 xs:px-4 pt-2 pb-2.5 md:py-3">
+          <div className="flex items-center justify-between gap-2 lg:gap-5">
+            {/* Brand Logo + Mobile Menu Trigger */}
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <button
                 type="button"
-                onClick={() => setLocationModalOpen(true)}
-                className="hidden md:flex items-center gap-2 px-3 py-2 rounded-xl bg-primary-light/70 hover:bg-primary-light border border-primary/15 text-left transition shrink-0 max-w-[200px]"
+                onClick={() => setMobileMenuOpen(true)}
+                className="lg:hidden w-10 h-10 -ml-1.5 rounded-xl text-ink hover:bg-surface flex items-center justify-center shrink-0"
+                aria-label="Open menu"
               >
-                <MapPin className="w-4 h-4 text-primary shrink-0" />
-                <div className="leading-tight min-w-0">
-                  <span className="text-[10px] font-semibold text-gray-500 block">
-                    Delivering to
-                  </span>
-                  <span className="text-xs font-bold text-primary-dark flex items-center gap-1 truncate">
-                    <span className="truncate">
-                      {location.city ? `${location.city} (${location.pincode})` : location.pincode}
-                    </span>
-                    <ChevronDown className="w-3 h-3 shrink-0" />
-                  </span>
-                </div>
+                <Menu className="w-5 h-5" />
               </button>
 
-              {/* Desktop/Tablet Live Search Bar */}
-              <div className="flex-1 max-w-xl relative hidden md:block">
-                <form onSubmit={handleSearchSubmit} className="relative">
-                  <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    ref={desktopSearchInputRef}
-                    type="search"
-                    enterKeyHint="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onFocus={() => searchResults.length > 0 && setShowSearchDropdown(true)}
-                    placeholder="Search for groceries and daily essentials..."
-                    className="w-full pl-10 pr-24 py-2.5 min-h-[44px] rounded-full bg-surface border border-gray-200 text-sm focus:outline-none focus:border-primary focus:bg-white transition"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      aria-label="Clear search"
-                      className="absolute right-20 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-ink"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                  <button
-                    type="submit"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition"
-                  >
-                    Search
-                  </button>
-                </form>
-                {SearchDropdown}
-              </div>
-
-              {/* Right Utility Icons */}
-              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                {/* Wishlist (Desktop/Tablet) */}
-                <Link
-                  to="/account?tab=wishlist"
-                  className="relative p-2.5 min-w-[42px] min-h-[42px] rounded-xl bg-surface hover:bg-primary-light text-ink hover:text-primary transition hidden sm:flex items-center justify-center"
-                  aria-label="Wishlist"
-                >
-                  <Heart className="w-5 h-5" />
-                  {wishlistProducts.length > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-white text-[10px] font-bold flex items-center justify-center">
-                      {wishlistProducts.length}
-                    </span>
-                  )}
-                </Link>
-
-                {/* Cart Button */}
-                <button
-                  type="button"
-                  onClick={() => dispatch(openCartDrawer())}
-                  className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl bg-primary text-white hover:bg-primary-dark transition shadow-sm"
-                  aria-label="Open basket"
-                >
-                  <ShoppingCart className="w-4 h-4 shrink-0" />
-                  <span className="text-xs font-extrabold hidden sm:inline">
-                    {totals.subtotal > 0 ? formatPrice(totals.subtotal) : 'Cart'}
-                  </span>
-                  <span className="min-w-[20px] h-5 px-1 rounded-full bg-white text-primary-dark text-[11px] font-extrabold flex items-center justify-center">
-                    {totalCartCount}
-                  </span>
-                </button>
-
-                {/* Account (visible on tablet/desktop; mobile has Account in bottom nav too) */}
-                {user ? (
-                  <div ref={accountMenuRef} className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setAccountMenuOpen((o) => !o)}
-                      className="flex items-center gap-2 px-2 sm:px-2.5 py-1.5 min-h-[40px] rounded-xl bg-surface hover:bg-primary-light transition"
-                      aria-label="Account menu"
-                    >
-                      <div className="w-7 h-7 rounded-full bg-primary-dark text-white text-xs font-bold flex items-center justify-center shrink-0">
-                        {user.name?.[0]?.toUpperCase() || 'U'}
-                      </div>
-                      <span className="hidden lg:block text-xs font-bold text-ink max-w-[90px] truncate">
-                        {user.name.split(' ')[0]}
-                      </span>
-                      <ChevronDown className="w-3.5 h-3.5 text-gray-500 hidden lg:block" />
-                    </button>
-
-                    {accountMenuOpen && (
-                      <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 z-50">
-                        <div className="px-4 py-2 border-b border-gray-100">
-                          <p className="text-xs font-bold text-ink truncate">{user.name}</p>
-                          <p className="text-[11px] text-gray-400 truncate">{user.email}</p>
-                        </div>
-                        <Link
-                          to="/account"
-                          className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface"
-                        >
-                          <User className="w-4 h-4 text-gray-400" /> My Account
-                        </Link>
-                        <Link
-                          to="/account?tab=orders"
-                          className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface"
-                        >
-                          <Package className="w-4 h-4 text-gray-400" /> My Orders
-                        </Link>
-                        <Link
-                          to="/account?tab=wishlist"
-                          className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface"
-                        >
-                          <Heart className="w-4 h-4 text-gray-400" /> Wishlist
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => dispatch(logoutUser('customer'))}
-                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50 mt-1 border-t border-gray-100"
-                        >
-                          <LogOut className="w-4 h-4" /> Logout
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    to="/login"
-                    className="hidden sm:flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl border border-gray-200 hover:border-primary text-xs font-bold text-ink hover:text-primary transition"
-                  >
-                    <User className="w-4 h-4" />
-                    <span>Sign In</span>
-                  </Link>
-                )}
-              </div>
+              <Link to="/" className="min-w-0 py-0.5" aria-label={settings.storeName || 'Low Price Store'}>
+                <span className="md:hidden">
+                  <BrandLogo storeName={settings.storeName} size="sm" />
+                </span>
+                <span className="hidden md:inline-flex">
+                  <BrandLogo storeName={settings.storeName} size="md" showTagline />
+                </span>
+              </Link>
             </div>
 
-            {/* Mobile Full-Width Search Row (Blinkit / Zepto style) */}
-            <div className="md:hidden pt-2 relative">
+            {/* Desktop/Tablet Location Selector */}
+            <button
+              type="button"
+              onClick={() => setLocationModalOpen(true)}
+              className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-surface border border-gray-200/80 text-left transition shrink-0 max-w-[205px]"
+            >
+              <MapPin className="w-4 h-4 text-primary shrink-0" />
+              <div className="leading-tight min-w-0">
+                <span className="text-[10px] font-semibold text-gray-500 block">
+                  Delivering to
+                </span>
+                <span className="text-xs font-bold text-ink flex items-center gap-1 truncate">
+                  <span className="truncate">
+                    {location.city ? `${location.city} (${location.pincode})` : location.pincode}
+                  </span>
+                  <ChevronDown className="w-3 h-3 text-gray-400 shrink-0" />
+                </span>
+              </div>
+            </button>
+
+            {/* Desktop/Tablet Live Search Bar */}
+            <div className="flex-1 max-w-xl relative hidden md:block">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
-                  ref={mobileSearchInputRef}
+                  ref={desktopSearchInputRef}
                   type="search"
                   enterKeyHint="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => searchResults.length > 0 && setShowSearchDropdown(true)}
-                  placeholder="Search for groceries and daily essentials"
-                  className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl bg-surface border border-gray-200 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:border-primary focus:bg-white transition"
+                  placeholder="Search for groceries and daily essentials..."
+                  className="w-full pl-10 pr-24 py-2.5 min-h-[42px] rounded-xl bg-surface border border-gray-200 text-sm focus:outline-none focus:border-primary focus:bg-white transition"
                 />
                 {searchQuery && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setSearchQuery('');
-                      mobileSearchInputRef.current?.focus();
-                    }}
+                    onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-ink"
+                    className="absolute right-20 top-1/2 -translate-y-1/2 p-1.5 text-gray-400 hover:text-ink"
                   >
-                    <X className="w-4 h-4" />
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 )}
+                <button
+                  type="submit"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:bg-primary-dark transition"
+                >
+                  Search
+                </button>
               </form>
               {SearchDropdown}
             </div>
+
+            {/* Right Utility Icons */}
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+              {/* Wishlist (Desktop/Tablet) */}
+              <Link
+                to="/account?tab=wishlist"
+                className="relative w-10 h-10 rounded-xl text-ink hover:text-primary transition hidden sm:flex items-center justify-center"
+                aria-label="Wishlist"
+              >
+                <Heart className="w-5 h-5" />
+                {wishlistProducts.length > 0 && (
+                  <span className="absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-accent text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">
+                    {wishlistProducts.length}
+                  </span>
+                )}
+              </Link>
+
+              {/* Clean Cart Icon with Top-Right Circular Badge (No background box) */}
+              <button
+                type="button"
+                onClick={() => dispatch(openCartDrawer())}
+                className="relative w-10 h-10 flex items-center justify-center text-ink hover:text-primary transition"
+                aria-label={`Open cart (${totalCartCount} items)`}
+              >
+                <ShoppingCart className="w-6 h-6" strokeWidth={2} />
+                {totalCartCount > 0 && (
+                  <span className="absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] font-extrabold flex items-center justify-center leading-none ring-2 ring-white">
+                    {totalCartCount > 99 ? '99+' : totalCartCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Account / Sign In */}
+              {user ? (
+                <div ref={accountMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setAccountMenuOpen((o) => !o)}
+                    className="flex items-center gap-2 px-1.5 sm:px-2.5 py-1.5 min-h-[40px] rounded-xl hover:bg-surface transition"
+                    aria-label="Account menu"
+                  >
+                    <div className="w-7 h-7 rounded-full bg-primary-dark text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      {user.name?.[0]?.toUpperCase() || 'U'}
+                    </div>
+                    <span className="hidden lg:block text-xs font-bold text-ink max-w-[90px] truncate">
+                      {user.name.split(' ')[0]}
+                    </span>
+                    <ChevronDown className="w-3.5 h-3.5 text-gray-500 hidden lg:block" />
+                  </button>
+
+                  {accountMenuOpen && (
+                    <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50">
+                      <div className="px-4 py-2 border-b border-gray-100">
+                        <p className="text-xs font-bold text-ink truncate">{user.name}</p>
+                        <p className="text-[11px] text-gray-400 truncate">{user.email}</p>
+                      </div>
+                      <Link
+                        to="/account"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface"
+                      >
+                        <User className="w-4 h-4 text-gray-400" /> My Account
+                      </Link>
+                      <Link
+                        to="/account?tab=orders"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface"
+                      >
+                        <Package className="w-4 h-4 text-gray-400" /> My Orders
+                      </Link>
+                      <Link
+                        to="/account?tab=wishlist"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink hover:bg-surface"
+                      >
+                        <Heart className="w-4 h-4 text-gray-400" /> Wishlist
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => dispatch(logoutUser('customer'))}
+                        className="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50 mt-1 border-t border-gray-100"
+                      >
+                        <LogOut className="w-4 h-4" /> Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  to="/login"
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl border border-gray-200 hover:border-primary text-xs font-bold text-ink hover:text-primary transition"
+                >
+                  <User className="w-4 h-4" />
+                  <span>Sign In</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile Delivery Location Bar (Full width, clean & non-crowded on 320px+) */}
+          <div className="md:hidden pt-1.5">
+            <button
+              type="button"
+              onClick={() => setLocationModalOpen(true)}
+              className="w-full flex items-center justify-between gap-2 py-1 text-left"
+              aria-label="Change delivery location"
+            >
+              <span className="flex items-center gap-1.5 min-w-0 text-xs">
+                <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="font-bold text-ink truncate">
+                  {location.city ? `${location.city} • ${location.pincode}` : location.pincode}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary-dark shrink-0">
+                <Clock className="w-3 h-3" /> 30–60 mins
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile Full-Width Search Row */}
+          <div className="md:hidden pt-1.5 relative">
+            <form onSubmit={handleSearchSubmit} className="relative">
+              <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={mobileSearchInputRef}
+                type="search"
+                enterKeyHint="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => searchResults.length > 0 && setShowSearchDropdown(true)}
+                placeholder="Search for groceries and daily essentials"
+                className="w-full pl-10 pr-10 py-2.5 min-h-[42px] rounded-xl bg-surface border border-gray-200 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:border-primary focus:bg-white transition"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    mobileSearchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-ink"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </form>
+            {SearchDropdown}
           </div>
         </div>
 
         {/* 3. Desktop Navigation + Mega Menu */}
-        <nav className="hidden lg:block bg-white border-b border-gray-100 relative">
+        <nav className="hidden lg:block bg-white border-t border-gray-100 relative">
           <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-11 text-sm">
             <div className="flex items-center gap-6">
               <div
@@ -448,7 +439,7 @@ const Navbar = () => {
                 </button>
 
                 {showMegaMenu && (
-                  <div className="absolute left-0 top-full w-[680px] bg-white rounded-2xl shadow-2xl border border-gray-100 p-5 grid grid-cols-3 gap-2.5 z-50">
+                  <div className="absolute left-0 top-full w-[680px] bg-white rounded-2xl shadow-xl border border-gray-100 p-5 grid grid-cols-3 gap-2.5 z-50">
                     {categories.map((cat) => (
                       <Link
                         key={cat._id}
@@ -521,23 +512,21 @@ const Navbar = () => {
 
       {/* Mobile Slide-out Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
           <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
           <div className="relative z-10 w-[82vw] max-w-[300px] bg-white h-full overflow-y-auto p-4 flex flex-col safe-pb-lg">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-primary text-white font-black text-xs flex items-center justify-center shrink-0">
-                  LP
-                </div>
-                <span className="font-extrabold text-base text-primary-dark truncate">
-                  {settings.storeName || 'Low Price Store'}
-                </span>
-              </div>
+              <BrandLogo storeName={settings.storeName} size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close menu"
-                className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-gray-600"
+                className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-gray-600 shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -549,7 +538,7 @@ const Navbar = () => {
                 setMobileMenuOpen(false);
                 setLocationModalOpen(true);
               }}
-              className="mt-3 p-3 rounded-2xl bg-primary-light/70 border border-primary/15 flex items-center gap-2.5 text-left"
+              className="mt-3 p-3 rounded-xl bg-primary-light/70 border border-primary/15 flex items-center gap-2.5 text-left"
             >
               <MapPin className="w-4 h-4 text-primary shrink-0" />
               <div className="min-w-0 flex-1">
@@ -562,19 +551,34 @@ const Navbar = () => {
             </button>
 
             <div className="py-3 space-y-1">
-              <Link to="/" className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light">
+              <Link
+                to="/"
+                className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light"
+              >
                 Home
               </Link>
-              <Link to="/shop" className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light">
+              <Link
+                to="/shop"
+                className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light"
+              >
                 Shop Groceries
               </Link>
-              <Link to="/shop?dailyDeal=true" className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-accent hover:bg-orange-50">
+              <Link
+                to="/shop?dailyDeal=true"
+                className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-accent hover:bg-orange-50"
+              >
                 Daily Deals
               </Link>
-              <Link to="/account?tab=wishlist" className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light">
+              <Link
+                to="/account?tab=wishlist"
+                className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light"
+              >
                 Wishlist ({wishlistProducts.length})
               </Link>
-              <Link to="/track-order" className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light">
+              <Link
+                to="/track-order"
+                className="flex items-center min-h-[44px] px-3 rounded-xl font-bold text-sm text-ink hover:bg-primary-light"
+              >
                 Track Order
               </Link>
               <Link

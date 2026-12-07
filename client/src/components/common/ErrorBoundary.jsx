@@ -27,8 +27,9 @@ class ErrorBoundary extends React.Component {
             We encountered an unexpected rendering issue. Please reload the page to continue shopping.
           </p>
           <button
+            type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-semibold hover:bg-primary-dark transition"
+            className="btn-primary px-5"
           >
             <RotateCcw className="w-4 h-4" />
             Reload Page

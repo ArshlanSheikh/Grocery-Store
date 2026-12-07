@@ -4,7 +4,7 @@ import { MapPin, CheckCircle2, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../../api/axios';
 import { setDeliveryLocation } from '../../store/storeSlice';
-import ResponsiveModal from './ResponsiveModal';
+import { Modal, Button, Input } from '../ui';
 
 const QUICK_AREAS = [
   { city: 'Indiranagar, Bengaluru', pincode: '560038' },
@@ -50,7 +50,7 @@ const LocationModal = ({ open, onClose }) => {
   };
 
   return (
-    <ResponsiveModal
+    <Modal
       open={open}
       onClose={onClose}
       title="Select Delivery Location"
@@ -65,25 +65,20 @@ const LocationModal = ({ open, onClose }) => {
           }}
           className="space-y-3"
         >
+          <Input
+            id="loc-city"
+            label="Area / City"
+            type="text"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            placeholder="e.g. Indiranagar, Bengaluru"
+          />
           <div>
-            <label htmlFor="loc-city" className="text-xs font-semibold text-gray-600 block mb-1">
-              Area / City
-            </label>
-            <input
-              id="loc-city"
-              type="text"
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              placeholder="e.g. Indiranagar, Bengaluru"
-              className="input-field"
-            />
-          </div>
-          <div>
-            <label htmlFor="loc-pin" className="text-xs font-semibold text-gray-600 block mb-1">
+            <label htmlFor="loc-pin" className="text-xs font-bold text-ink-secondary block mb-1.5">
               PIN Code
             </label>
             <div className="flex flex-col xs:flex-row gap-2">
-              <input
+              <Input
                 id="loc-pin"
                 type="text"
                 inputMode="numeric"
@@ -92,15 +87,11 @@ const LocationModal = ({ open, onClose }) => {
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value)}
                 placeholder="e.g. 560038"
-                className="input-field flex-1"
+                containerClassName="flex-1"
               />
-              <button
-                type="submit"
-                disabled={checking}
-                className="btn-primary shrink-0 xs:px-5"
-              >
+              <Button type="submit" loading={checking} className="shrink-0 xs:px-5">
                 {checking ? 'Checking...' : 'Apply'}
-              </button>
+              </Button>
             </div>
           </div>
         </form>
@@ -142,7 +133,7 @@ const LocationModal = ({ open, onClose }) => {
           </div>
         </div>
       </div>
-    </ResponsiveModal>
+    </Modal>
   );
 };
 

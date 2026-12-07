@@ -13,8 +13,7 @@ const MobileBottomNav = ({ onSearchTap }) => {
   const totalCartCount = cartItems.reduce((sum, i) => sum + (Number(i.quantity) >= 1 ? 1 : 1), 0);
   const params = new URLSearchParams(search);
   const isSearchFocus = pathname === '/shop' && params.get('focus') === 'search';
-  const isCategoriesView =
-    pathname === '/shop' && !isSearchFocus;
+  const isCategoriesView = pathname === '/shop' && params.get('browse') === 'categories';
 
   const isHome = pathname === '/';
   const isCart = isDrawerOpen || pathname === '/cart';
@@ -37,7 +36,7 @@ const MobileBottomNav = ({ onSearchTap }) => {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200/90 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)] no-print"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line safe-pb shadow-sheet no-print"
     >
       <div className="grid grid-cols-5 items-center max-w-lg mx-auto px-1 pt-1">
         <Link to="/" className={navItemClass(isHome)}>

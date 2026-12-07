@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { PageSkeleton } from '../ui';
 
 const ProtectedRoute = ({ children, requireAdmin = false }) => {
   const { user, adminUser, loading, adminLoading } = useSelector((s) => s.auth);
@@ -8,8 +9,8 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
   if (requireAdmin) {
     if (adminLoading) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-surface">
-          <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+        <div className="min-h-screen bg-surface">
+          <PageSkeleton />
         </div>
       );
     }
@@ -21,8 +22,8 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface">
-        <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-surface">
+        <PageSkeleton />
       </div>
     );
   }

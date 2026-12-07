@@ -127,7 +127,7 @@ const AdminLayout = () => {
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 no-print">
+        <header className="sticky top-0 z-30 bg-white border-b border-line px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"

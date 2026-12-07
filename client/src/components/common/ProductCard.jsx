@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { addToCart, updateCartItemQuantity } from '../../store/cartSlice';
 import { toggleWishlistItem } from '../../store/wishlistSlice';
 import { resolveImageUrl, splitPriceParts } from '../../utils/formatters';
+import { Badge } from '../ui';
 
 const ProductCard = ({ product, onQuickView }) => {
   const dispatch = useDispatch();
@@ -72,12 +73,12 @@ const ProductCard = ({ product, onQuickView }) => {
   };
 
   return (
-    <article className="group bg-white rounded-2xl border border-gray-100 p-2.5 xs:p-3 sm:p-3.5 shadow-card hover:shadow-elevated hover:border-primary/25 transition-all duration-200 flex flex-col h-full relative min-w-0">
+    <article className="group bg-white rounded-2xl border border-line p-2.5 xs:p-3 sm:p-3.5 hover:border-primary/40 hover:shadow-card transition-all duration-200 flex flex-col h-full relative min-w-0">
       {/* Image Frame with non-overlapping corner badges */}
       <div className="relative bg-surface rounded-xl overflow-hidden aspect-[4/3] mb-2.5 shrink-0">
         <Link to={`/product/${product.slug}`} className="block w-full h-full">
           <img
-            src={resolveImageUrl(product.images?.[0])}
+            src={resolveImageUrl(product.images?.[0], 400)}
             alt={product.name}
             loading="lazy"
             className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${
@@ -88,9 +89,9 @@ const ProductCard = ({ product, onQuickView }) => {
 
         {/* Discount Badge (pinned top-left inside frame) */}
         {product.discountPercent > 0 && (
-          <span className="pointer-events-none absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-accent text-white shadow-sm leading-tight">
+          <Badge variant="accent" size="sm" className="pointer-events-none absolute top-1.5 left-1.5 shadow-card">
             {product.discountPercent}% OFF
-          </span>
+          </Badge>
         )}
 
         {/* Quick Actions (top-right, touch friendly without blocking image) */}
@@ -104,7 +105,7 @@ const ProductCard = ({ product, onQuickView }) => {
                 onQuickView(product);
               }}
               aria-label={`Quick view ${product.name}`}
-              className="hidden sm:flex w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm text-gray-600 hover:bg-primary-light hover:text-primary items-center justify-center opacity-0 group-hover:opacity-100 shadow-sm transition"
+              className="hidden sm:flex w-8 h-8 rounded-full bg-white text-ink-secondary hover:bg-primary-light hover:text-primary-dark items-center justify-center opacity-0 group-hover:opacity-100 shadow-card transition"
             >
               <Eye className="w-3.5 h-3.5" />
             </button>
@@ -113,49 +114,49 @@ const ProductCard = ({ product, onQuickView }) => {
             type="button"
             onClick={handleWishlist}
             aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
-            className={`w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition ${
+            className={`w-8 h-8 rounded-full flex items-center justify-center shadow-card transition ${
               isWishlisted
-                ? 'bg-red-50 text-red-500'
-                : 'bg-white/90 backdrop-blur-sm text-gray-500 hover:text-red-500'
+                ? 'bg-red-50 text-danger'
+                : 'bg-white text-ink-muted hover:text-danger'
             }`}
           >
-            <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-red-500' : ''}`} />
+            <Heart className={`w-3.5 h-3.5 ${isWishlisted ? 'fill-danger' : ''}`} />
           </button>
         </div>
 
         {/* Out of stock overlay pill */}
         {isOutOfStock && (
           <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-center">
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-gray-900/80 text-white">
+            <Badge variant="solid" size="sm">
               Out of Stock
-            </span>
+            </Badge>
           </div>
         )}
       </div>
 
       {/* Product Info */}
       <div className="flex-1 flex flex-col min-w-0">
-        <div className="flex items-center justify-between gap-1.5 text-[10px] xs:text-[11px] text-gray-400 font-medium mb-1">
+        <div className="flex items-center justify-between gap-1.5 text-[11px] text-ink-muted font-medium mb-1">
           <span className="truncate min-w-0">{product.brand}</span>
-          <span className="flex items-center gap-0.5 text-amber-500 font-semibold shrink-0">
-            <Star className="w-3 h-3 fill-amber-400" />
+          <span className="flex items-center gap-0.5 text-amber-700 font-semibold shrink-0">
+            <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
             {product.ratingsAverage?.toFixed(1) || '4.5'}
           </span>
         </div>
 
         <Link
           to={`/product/${product.slug}`}
-          className="text-xs xs:text-[13px] sm:text-sm font-bold text-ink line-clamp-2 hover:text-primary transition leading-snug min-h-[2.35rem] mb-1.5"
+          className="text-xs xs:text-[13px] sm:text-sm font-bold text-ink line-clamp-2 hover:text-primary-dark transition leading-snug min-h-[2.35rem] mb-1.5"
         >
           {product.name}
         </Link>
 
         <div className="flex items-center justify-between gap-1 mb-2.5 min-w-0">
-          <span className="inline-block px-2 py-0.5 rounded-md bg-surface text-[11px] font-semibold text-gray-600 truncate max-w-full">
+          <span className="inline-block px-2 py-0.5 rounded-sm bg-surface-subtle text-[11px] font-semibold text-ink-secondary truncate max-w-full">
             {product.unitLabel}
           </span>
           {!isOutOfStock && product.stock <= product.lowStockThreshold && (
-            <span className="text-[10px] font-bold text-amber-700 shrink-0">
+            <span className="text-[10px] font-bold text-warning shrink-0">
               {product.stock} left
             </span>
           )}
@@ -163,20 +164,20 @@ const ProductCard = ({ product, onQuickView }) => {
 
         {/* Bottom Price + Tactile Add / Stepper */}
         <div className="mt-auto pt-1 space-y-2">
-          <div className="flex items-baseline gap-1.5 flex-wrap">
+          <div className="flex items-baseline gap-1.5 flex-wrap tabular-nums">
             <span className="text-base sm:text-lg font-extrabold text-ink tracking-tight leading-none">
               ₹{whole}
               {dec !== '00' && <sup className="text-[10px] font-bold">.{dec}</sup>}
             </span>
             {product.regularPrice > product.discountedPrice && (
-              <span className="text-[11px] text-gray-400 line-through leading-none">
+              <span className="text-[11px] text-ink-muted line-through leading-none">
                 ₹{product.regularPrice}
               </span>
             )}
           </div>
 
           {cartItem ? (
-            <div className="flex items-center justify-between bg-primary text-white rounded-xl p-0.5 shadow-sm min-h-[40px]">
+            <div className="flex items-center justify-between bg-primary-dark text-white rounded-xl p-0.5 min-h-[40px]">
               <button
                 type="button"
                 disabled={busy}
@@ -204,7 +205,7 @@ const ProductCard = ({ product, onQuickView }) => {
               type="button"
               disabled={isOutOfStock || busy}
               onClick={handleAdd}
-              className="w-full min-h-[40px] py-2 px-3 rounded-xl bg-primary-light text-primary-dark font-extrabold text-xs sm:text-sm hover:bg-primary hover:text-white active:scale-[0.98] disabled:bg-gray-100 disabled:text-gray-400 transition flex items-center justify-center gap-1 border border-primary/20"
+              className="w-full min-h-[40px] py-2 px-3 rounded-xl bg-primary-light text-primary-dark font-extrabold text-xs sm:text-sm hover:bg-primary-dark hover:text-white active:scale-[0.98] disabled:bg-surface-subtle disabled:text-ink-muted transition flex items-center justify-center gap-1 border border-primary/25"
             >
               {!isOutOfStock && <Plus className="w-3.5 h-3.5 stroke-[2.75]" />}
               {isOutOfStock ? 'Unavailable' : 'ADD'}

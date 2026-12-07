@@ -5,7 +5,7 @@ import { Plus, Minus, ShoppingCart, Star, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { addToCart, openCartDrawer } from '../../store/cartSlice';
 import { formatPrice, resolveImageUrl } from '../../utils/formatters';
-import ResponsiveModal from './ResponsiveModal';
+import { Modal, Button } from '../ui';
 
 const QuickViewModal = ({ product, onClose }) => {
   const dispatch = useDispatch();
@@ -60,7 +60,7 @@ const QuickViewModal = ({ product, onClose }) => {
   };
 
   return (
-    <ResponsiveModal
+    <Modal
       open={Boolean(product)}
       onClose={onClose}
       title={product.name}
@@ -142,15 +142,14 @@ const QuickViewModal = ({ product, onClose }) => {
               </button>
             </div>
 
-            <button
-              type="button"
+            <Button
               disabled={product.stock <= 0}
               onClick={handleAddToCart}
-              className="btn-primary flex-1"
+              className="flex-1"
             >
               <ShoppingCart className="w-4 h-4" />
               {product.stock <= 0 ? 'Out of Stock' : 'Add to Cart'}
-            </button>
+            </Button>
           </div>
 
           <Link
@@ -162,7 +161,7 @@ const QuickViewModal = ({ product, onClose }) => {
           </Link>
         </div>
       </div>
-    </ResponsiveModal>
+    </Modal>
   );
 };
 

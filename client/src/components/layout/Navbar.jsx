@@ -250,6 +250,7 @@ const Navbar = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => searchResults.length > 0 && setShowSearchDropdown(true)}
+                  aria-label="Search for groceries and daily essentials"
                   placeholder="Search for groceries and daily essentials..."
                   className="w-full pl-10 pr-24 py-2.5 min-h-[42px] rounded-xl bg-surface border border-gray-200 text-sm focus:outline-none focus:border-primary focus:bg-white transition"
                 />
@@ -400,6 +401,7 @@ const Navbar = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => searchResults.length > 0 && setShowSearchDropdown(true)}
+                aria-label="Search for groceries and daily essentials"
                 placeholder="Search for groceries and daily essentials"
                 className="w-full pl-10 pr-10 py-2.5 min-h-[42px] rounded-xl bg-surface border border-gray-200 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:border-primary focus:bg-white transition"
               />

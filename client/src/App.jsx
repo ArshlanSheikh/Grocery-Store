@@ -10,6 +10,7 @@ import ErrorBoundary from './components/common/ErrorBoundary';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import CustomerLayout from './components/layout/CustomerLayout';
 import AdminLayout from './components/layout/AdminLayout';
+import { PageSkeleton, TOASTER_CONFIG } from './components/ui';
 
 // Code-split routes for optimal performance
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -37,11 +38,7 @@ const AdminDeliveryPage = lazy(() => import('./pages/admin/AdminDeliveryPage'));
 const AdminReportsPage = lazy(() => import('./pages/admin/AdminReportsPage'));
 const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage'));
 
-const PageLoader = () => (
-  <div className="min-h-[50vh] flex items-center justify-center">
-    <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+const PageLoader = () => <PageSkeleton />;
 
 const App = () => {
   const dispatch = useDispatch();
@@ -65,19 +62,7 @@ const App = () => {
   return (
     <BrowserRouter>
       <ErrorBoundary>
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 3000,
-            style: {
-              borderRadius: '14px',
-              background: '#1F2937',
-              color: '#FFFFFF',
-              fontSize: '13px',
-              fontWeight: 600,
-            },
-          }}
-        />
+        <Toaster {...TOASTER_CONFIG} />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* Customer Storefront Routes */}

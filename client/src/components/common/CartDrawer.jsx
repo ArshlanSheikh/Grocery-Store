@@ -9,6 +9,7 @@ import {
   removeCartItem,
 } from '../../store/cartSlice';
 import { formatPrice, resolveImageUrl } from '../../utils/formatters';
+import { Button, EmptyState } from '../ui';
 
 const CartDrawer = () => {
   const dispatch = useDispatch();
@@ -53,10 +54,10 @@ const CartDrawer = () => {
       aria-label="Your grocery basket"
     >
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-ink/50"
         onClick={() => dispatch(closeCartDrawer())}
       />
-      <aside className="relative z-10 w-full sm:max-w-md bg-white h-[90dvh] sm:h-full rounded-t-3xl sm:rounded-none flex flex-col shadow-2xl overflow-hidden">
+      <aside className="relative z-10 w-full sm:max-w-md bg-white h-[90dvh] sm:h-full rounded-t-2xl sm:rounded-none flex flex-col shadow-overlay overflow-hidden">
         {/* Top Green Header */}
         <div className="bg-primary-dark text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0">
@@ -99,21 +100,14 @@ const CartDrawer = () => {
         {/* Cart Items */}
         <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-3.5">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-10 px-4">
-              <div className="w-16 h-16 rounded-2xl bg-primary-light text-primary flex items-center justify-center mb-4">
-                <ShoppingBag className="w-8 h-8" />
-              </div>
-              <h4 className="font-bold text-ink mb-1">Your grocery basket is empty</h4>
-              <p className="text-xs text-gray-500 max-w-xs mb-5">
-                Start adding farm-fresh produce, dairy, grains, and daily essentials!
-              </p>
-              <Link
-                to="/shop"
-                onClick={() => dispatch(closeCartDrawer())}
-                className="btn-primary px-6"
-              >
-                Browse Products
-              </Link>
+            <div className="h-full flex items-center justify-center py-6">
+              <EmptyState
+                icon={ShoppingBag}
+                title="Your grocery basket is empty"
+                description="Start adding farm-fresh produce, dairy, grains, and daily essentials!"
+                actionLabel="Browse Products"
+                actionTo="/shop"
+              />
             </div>
           ) : (
             items.map((item) => {
@@ -219,16 +213,14 @@ const CartDrawer = () => {
               >
                 View Cart
               </Link>
-              <button
-                type="button"
+              <Button
                 onClick={() => {
                   dispatch(closeCartDrawer());
                   navigate('/checkout');
                 }}
-                className="btn-primary bg-primary-dark hover:bg-primary"
               >
                 Checkout <ArrowRight className="w-4 h-4" />
-              </button>
+              </Button>
             </div>
           </div>
         )}

@@ -15,9 +15,15 @@ export const splitPriceParts = (amount = 0) => {
   return { whole: Number(whole).toLocaleString('en-IN'), dec };
 };
 
-export const resolveImageUrl = (src) => {
+export const resolveImageUrl = (src, width = 600) => {
   if (!src) {
-    return 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=80';
+    return `https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=${width}&q=80`;
+  }
+  if (src.includes('res.cloudinary.com') && src.includes('/upload/')) {
+    const [prefix, rest] = src.split('/upload/');
+    if (rest && !rest.startsWith('f_auto')) {
+      return `${prefix}/upload/f_auto,q_auto,w_${width},c_limit/${rest}`;
+    }
   }
   if (src.startsWith('http') || src.startsWith('data:')) return src;
   return src;

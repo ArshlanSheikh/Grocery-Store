@@ -6,21 +6,8 @@ import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
 import connectDB from './config/db.js';
 
-import authRoutes from './routes/authRoutes.js';
-import userRoutes from './routes/userRoutes.js';
-import categoryRoutes from './routes/categoryRoutes.js';
-import productRoutes from './routes/productRoutes.js';
-import cartRoutes from './routes/cartRoutes.js';
-import wishlistRoutes from './routes/wishlistRoutes.js';
-import orderRoutes from './routes/orderRoutes.js';
-import paymentRoutes from './routes/paymentRoutes.js';
-import couponRoutes from './routes/couponRoutes.js';
-import reviewRoutes from './routes/reviewRoutes.js';
-import inventoryRoutes from './routes/inventoryRoutes.js';
-import deliveryRoutes from './routes/deliveryRoutes.js';
-import analyticsRoutes from './routes/analyticsRoutes.js';
-import settingsRoutes from './routes/settingsRoutes.js';
-import { errorHandler, notFound } from './middleware/errorMiddleware.js';
+import moduleRoutes from './modules/index.js';
+import { errorHandler, notFound } from './shared/middleware/error.middleware.js';
 
 
 const app = express();
@@ -41,10 +28,10 @@ const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== 'production') {
         callback(null, true);
       } else {
-        callback(null, true); // Allow dev origins safely while keeping credentials support
+        callback(new Error('Not allowed by CORS'));
       }
     },
     credentials: true,
@@ -105,28 +92,11 @@ const createLimiter = (max, message) =>
 const apiLimiter = createLimiter(500, 'Too many requests. Please try again shortly.');
 const authLimiter = createLimiter(40, 'Too many authentication attempts. Try again later.');
 
-app.use('/api', apiLimiter);
-app.use('/api/auth/login', authLimiter);
-app.use('/api/auth/register', authLimiter);
+app.use(['/api', '/api/v1'], apiLimiter);
+app.use(['/api/auth/login', '/api/auth/register', '/api/v1/auth/login', '/api/v1/auth/register'], authLimiter);
 
-app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'Low Price Store API is running', timestamp: new Date().toISOString() });
-});
-
-app.use('/api/auth', authRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/categories', categoryRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/cart', cartRoutes);
-app.use('/api/wishlist', wishlistRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/payments', paymentRoutes);
-app.use('/api/coupons', couponRoutes);
-app.use('/api/reviews', reviewRoutes);
-app.use('/api/inventory', inventoryRoutes);
-app.use('/api/delivery', deliveryRoutes);
-app.use('/api/analytics', analyticsRoutes);
-app.use('/api/settings', settingsRoutes);
+app.use('/api/v1', moduleRoutes);
+app.use('/api', moduleRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
